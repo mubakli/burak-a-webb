@@ -86,6 +86,8 @@ export type CaseStudy = {
   title: string;
   type: string;
   organization: string;
+  /** One-line opener that says why the problem is interesting. */
+  hook: string;
   summary: string;
   result: string;
   technologies: string[];
@@ -99,6 +101,7 @@ export const caseStudies: CaseStudy[] = [
     title: "ÖSYM Annual Data Pipeline",
     type: "Production work",
     organization: "Fuyabe Software",
+    hook: "Every year the same universities come back slightly different.",
     summary:
       "Turning annually published spreadsheet data into reliable, historically connected application records without hiding uncertain matches.",
     result:
@@ -108,12 +111,12 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Problem",
         body:
-          "ÖSYM publishes yearly university and program information in Excel files whose structure does not map directly to the application's relational model. The application also needs to preserve history, not simply replace one year's data with the next.",
+          "Once a year, ÖSYM publishes the data that Turkish students build their university choices on, as Excel files. Someone had to reshape those files by hand and load them into the platform, which took about two days of intense work. And the new year could not simply replace the old one, because the platform keeps each program's history.",
       },
       {
         title: "Constraints",
         body:
-          "A program's identity is not always stable across years. Departments can be renamed, discontinued, introduced, or published with changed identifiers, so an apparently convenient automatic match can corrupt historical relationships.",
+          "The hard part is not reading Excel. It is identity. Departments get renamed, closed, opened, or published under a new code. Match too eagerly and you quietly attach one program's history to another, and nobody notices until a student does.",
       },
       {
         title: "Approach",
@@ -128,7 +131,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Edge cases",
         body:
-          "Ambiguous or unusual records are surfaced in a human-readable review output. The workflow intentionally asks for a decision instead of silently making a risky assumption.",
+          "When the pipeline is not sure, it says so. Ambiguous records land in a readable review list and wait for a person, because a question is cheaper than a wrong answer that looks right.",
       },
       {
         title: "Result",
@@ -142,6 +145,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Reporting Dashboard",
     type: "Production work",
     organization: "Fabrikod",
+    hook: "From a single number to the whole picture.",
     summary:
       "Progress by province and office, trends over time, and activity per user, for a platform where staff could previously see only uploaded page counts.",
     result:
@@ -156,7 +160,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "My contribution",
         body:
-          "As a full-stack developer intern, I implemented the feature across the frontend and backend data flow while adapting to the product's existing authorization and layered application structure.",
+          "I built the feature end to end, from the queries to the charts, inside the product's existing authorization model and layered architecture.",
       },
       {
         title: "Frontend",
@@ -171,12 +175,12 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Consistency work",
         body:
-          "Uploaded records and their documents were represented separately. Deleting an upload could leave its associated document in the statistical flow, so deleted data continued to influence metrics. I traced the issue across those relationships and corrected the deletion/statistics behavior.",
+          "Some numbers refused to add up. Uploads and their documents lived in separate tables, so deleting an upload could leave its document behind, still being counted. I followed the ghost records across those tables and fixed how deletion and statistics work together.",
       },
       {
         title: "Production result",
         body:
-          "The completed feature was merged and is used in production. This work was a contribution within the existing platform, not a redesign of its overall architecture.",
+          "The dashboard is in production. Staff who used to see one number can now see progress by province and office, and how each period compares with the last.",
       },
     ],
   },
@@ -185,6 +189,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Risk-Adaptive Security for Financial Agents",
     type: "Graduation project",
     organization: "Istanbul Medeniyet University, team of 3",
+    hook: "What happens when the AI holding the wallet gets talked into something?",
     summary:
       "A security gateway between an LLM payment agent and a simulated bank that checks every tool call and can only tighten the agent's permissions.",
     result:
@@ -194,12 +199,12 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Problem",
         body:
-          "An LLM agent that can move money needs limits it cannot talk its way around. A fixed policy defines what the agent may do, but it does not react when behavior becomes risky partway through a session.",
+          "Give an LLM agent the ability to pay invoices and you have also given it to anyone who can slip a sentence into what the agent reads. A fixed policy sets the outer limits, but it does not notice when a session that started normally begins to drift.",
       },
       {
         title: "Approach",
         body:
-          "The agent never talks to the bank directly. Every tool call passes through a gateway that evaluates it twice before it can reach the bank.",
+          "The agent never touches the bank directly. Every tool call has to get past a gateway that asks two questions: is this allowed, and does this session still look normal?",
         points: [
           "Cedar policies decide whether the call is allowed at all.",
           "A behavioral risk engine watches the session and can tighten permissions, never loosen them.",
@@ -223,6 +228,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Turkish to English Site Sync",
     type: "Production work",
     organization: "Fuyabe Software",
+    hook: "Two websites, two codebases, one change to make.",
     summary:
       "A tool that carries changes from a Turkish website to its separate English codebase with an LLM API, then opens a pull request for review.",
     result:
@@ -232,12 +238,12 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Problem",
         body:
-          "The company's Turkish and English websites lived in separate codebases. Every change to the main Turkish site had to be copied, translated, and applied to the English project by hand.",
+          "The company's Turkish and English websites lived in separate codebases, so every change was made twice: once for real, and once more as copy, translate, paste. It was slow, dull, and easy to forget.",
       },
       {
         title: "Approach",
         body:
-          "I built a tool that takes changes from the Turkish site, uses an LLM API to adapt them to the English project, and opens a pull request with the result.",
+          "I built a tool that does the second round itself. It picks up changes from the Turkish site, uses an LLM API to adapt them to the English project, and opens a pull request with the result.",
       },
       {
         title: "Keeping a person in the loop",
@@ -287,6 +293,7 @@ export type OtherProject = {
   title: string;
   status?: string;
   context: string;
+  hook: string;
   description: string;
   points: readonly string[];
   technologies: readonly string[];
@@ -298,8 +305,9 @@ export const otherProjects: readonly OtherProject[] = [
     title: "Multi-Tenant Scheduling Platform",
     status: "In development",
     context: "Own product, with a partner",
+    hook: "Two people want the same slot. Only one can have it.",
     description:
-      "A scheduling product where each organization's data stays isolated. I lead the technical planning, from feature scope to system architecture.",
+      "A scheduling product designed so that the database itself rules out double bookings and keeps every organization's data apart. I lead the technical planning, from feature scope to system architecture.",
     points: [
       "Designed a 33-table PostgreSQL schema with row-level security and constraints that prevent double bookings.",
       "Set up a modular Spring Boot server and a native iOS client sharing one OpenAPI contract, with integration tests in CI.",
@@ -309,8 +317,9 @@ export const otherProjects: readonly OtherProject[] = [
   {
     title: "Phishing Email Detection",
     context: "Deep learning course project, team of 3",
+    hook: "Does the model learn phishing, or just the dataset?",
     description:
-      "A comparison of TF-IDF, BiLSTM, and DistilBERT models. I owned the data preparation.",
+      "We trained three generations of models, TF-IDF, BiLSTM, and DistilBERT, then tested them on a phishing source they had never seen. The scores that looked excellent did not survive the trip. I owned the data preparation.",
     points: [
       "Built a deduplicated, leakage-checked dataset of 42,800 emails from six public sources.",
       "Best F1 was 0.99, but recall fell to 0.22 on a phishing source the models had not seen.",
