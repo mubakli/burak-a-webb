@@ -24,13 +24,13 @@ export default function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
         </div>
 
         <div className="case-card-result">{caseStudy.result}</div>
-
-        <span className="action-cue">
-          Read case study <ArrowRight aria-hidden="true" size={16} />
-        </span>
       </div>
 
       <CaseVisual slug={caseStudy.slug} />
+
+      <span className="action-cue">
+        Read case study <ArrowRight aria-hidden="true" size={16} />
+      </span>
     </Link>
   );
 }

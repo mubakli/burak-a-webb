@@ -69,6 +69,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-frame main { flex: 1; }
 .shell { width: min(100% - 40px, 1160px); margin-inline: auto; }
 .page-flow { padding-block: 24px 80px; }
+.page-flow > .page-hero:first-child { padding-top: 24px; }
 .section-block { margin-top: 76px; }
 .section-block:first-child { margin-top: 0; }
 
@@ -318,7 +319,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   inset: var(--header-height) 0 auto 0;
   z-index: 49;
   border-bottom: 1px solid var(--line);
-  background: rgb(255 255 255 / 0.98);
+  background: var(--surface);
   box-shadow: 0 18px 40px rgb(14 26 43 / 0.12);
 }
 .mobile-nav[data-open="true"] { display: block; }
@@ -376,7 +377,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-portrait-card img { object-fit: cover; object-position: 48% 36%; }
 
 .fact-row { margin-top: 16px; }
-.fact-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 24px 26px; }
+.fact-card { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px; }
+.fact-card .fact-sub { margin-top: 4px; }
+.fact-card .action-cue { margin-top: auto; }
 .fact-label { margin: 0; color: var(--ink-2); font-size: 13px; font-weight: 600; }
 .fact-value { margin: 0; color: var(--ink); font-size: 18px; font-weight: 600; line-height: 1.35; }
 .fact-sub { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
@@ -392,11 +395,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .photo-story-body { display: flex; flex-direction: column; gap: 8px; padding: 24px 26px; }
 .photo-story-body h3,
 .text-story-card h3 { margin: 0; color: var(--ink); font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
-.text-story-card { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.text-story-card { display: flex; flex-direction: column; gap: 10px; }
 
 /* 6. Case Studies & Mechanism Visuals */
 .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.case-card { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 28px; }
+.case-card { display: flex; flex-direction: column; gap: 20px; padding: 28px; }
 .case-card-content { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .case-card-org { margin: 0; color: var(--ink-2); font-size: 14px; font-weight: 500; }
 .case-card h3 { margin: 4px 0 0; color: var(--ink); font-size: 22px; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; }
@@ -405,6 +408,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .case-card-result { padding: 11px 14px; border-radius: 12px; background: var(--surface-tint); color: var(--ink-2); font-size: 14px; line-height: 1.5; }
 
 .case-visual { display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--line); border-radius: 14px; background: var(--ground); padding: 16px; }
+.case-card .case-visual { flex: 1; }
 .case-visual-lg { padding: 22px; }
 
 .visual-pipeline { display: grid; gap: 10px; }
@@ -533,7 +537,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 13px;
   font-weight: 500;
 }
-.visual-stepdown span:last-child { color: var(--ink); font-weight: 600; }
 
 .visual-sync-row {
   display: flex;
@@ -894,6 +897,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .section-block { margin-top: 52px; }
   .bento-grid { gap: 12px; }
   .card, .hero-copy-card, .contact-panel { padding: 22px; }
+  .card.photo-story-card { padding: 0; }
+  .photo-story-body { padding: 20px 22px 22px; }
   .case-grid, .other-projects-grid, .skills-grid, .principles-grid, .cv-two-column, .cv-skills { grid-template-columns: 1fr; }
   .skill-group:last-child:nth-child(3n + 1) { grid-column: auto; flex-direction: column; align-items: flex-start; }
   .contact-link-card { padding: 12px 14px; gap: 10px; }
@@ -910,7 +915,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 /* 13. Print Rules (CV A4 Layout Preserved) & Reduced Motion */
-@page { size: A4; margin: 5mm 8mm; }
+@page { size: A4; margin: 11mm 13mm; }
 
 @media print {
   body { background: #FFFFFF !important; }
@@ -918,25 +923,27 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .cv-page { padding: 0; background: #FFFFFF; }
   .site-frame { min-height: 0; }
   .cv-document { width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; font-family: Arial, Helvetica, sans-serif; box-shadow: none; }
-  .cv-header { padding-bottom: 10px; }
+  .cv-header { flex-direction: row; padding-bottom: 10px; }
   .cv-header h1 { font-size: 32px; letter-spacing: 0; }
-  .cv-header > div > p { font-size: 14px; margin-top: 4px; }
-  .cv-header .cv-availability { font-size: 9px; margin-top: 4px; color: #45546A; }
-  .cv-header address { font-size: 9.5px; line-height: 1.45; }
-  .cv-section { padding: 8px 0; }
-  .cv-section > h2, .cv-two-column h2 { margin-bottom: 5px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.1em; break-after: avoid; }
-  .cv-section > p, .cv-role > p, .cv-role li, .cv-two-column p, .cv-skills p { font-size: 9.5px; line-height: 1.42; }
+  .cv-header > div > p { margin-top: 4px; font-size: 16px; }
+  .cv-header .cv-availability { margin-top: 6px; font-size: 12px; }
+  .cv-header address { font-size: 12px; line-height: 1.5; text-align: right; }
+  .cv-section { padding: 10px 0; }
+  .cv-section:last-of-type { border-bottom: 0; }
+  .cv-section > h2, .cv-two-column h2 { margin-bottom: 6px; font-size: 13px; break-after: avoid; }
+  .cv-section > p, .cv-role > p, .cv-role li, .cv-two-column p, .cv-skills p { font-size: 12px; line-height: 1.42; }
   .cv-role { break-inside: avoid; }
-  .cv-role h3, .cv-two-column h3 { font-size: 12.5px; letter-spacing: 0; }
-  .cv-role header p { font-size: 9.5px; }
-  .cv-role time { font-size: 9px; }
-  .cv-role + .cv-role { margin-top: 8px; padding-top: 8px; }
+  .cv-role h3, .cv-two-column h3 { font-size: 15px; letter-spacing: 0; }
+  .cv-role > header { flex-direction: row; gap: 20px; break-after: avoid; }
+  .cv-role header p { font-size: 12.5px; }
+  .cv-role time { font-size: 12px; white-space: nowrap; }
+  .cv-role + .cv-role { margin-top: 10px; padding-top: 10px; }
   .cv-role > p { margin: 4px 0; }
-  .cv-role > ul { gap: 1px; margin: 3px 0 4px; }
-  .cv-role > .cv-role-tech { margin-top: 4px; font-size: 8.5px; }
-  .cv-two-column { gap: 28px; break-inside: avoid; }
-  .cv-role > header { break-after: avoid; }
+  .cv-role > ul { gap: 2px; margin: 4px 0 5px; }
   .cv-role li { break-inside: avoid; }
+  .cv-role > .cv-role-tech { margin-top: 5px; font-size: 12px; }
+  .cv-skills { grid-template-columns: 1fr 1fr; gap: 5px 24px; }
+  .cv-two-column { grid-template-columns: 1fr 0.55fr; gap: 28px; break-inside: avoid; }
 }
 
 @media (prefers-reduced-motion: reduce) {

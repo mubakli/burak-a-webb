@@ -35,7 +35,7 @@ export default function WorkPage() {
       <section className="section-block" aria-label="Products">
         <SectionHeading
           title="Products I've built"
-          description="Select a product card to inspect screenshots, technical notes, and live deployments."
+          description="Web and mobile apps, solo and with teammates. Open one to look around."
         />
         <ProductsShowcase />
       </section>

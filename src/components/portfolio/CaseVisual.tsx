@@ -104,8 +104,7 @@ export default function CaseVisual({ slug, large = false }: CaseVisualProps) {
             </div>
           </div>
           <div className="visual-stepdown visual-anim visual-step-4">
-            <span>Permissions tighten only</span>
-            <span>Standard ↓ Restricted ↓ Read-only</span>
+            <span>Risk rises, permissions shrink. Never the other way.</span>
           </div>
         </div>
       </div>

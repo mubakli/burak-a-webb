@@ -155,7 +155,7 @@ export default function Home() {
         <SectionHeading
           id="products-heading"
           title="Products I've built"
-          description="Web and mobile applications I built and shipped. Select any product to inspect the screenshots."
+          description="Web and mobile apps, solo and with teammates. Open one to look around."
         />
         <ProductsShowcase />
       </section>

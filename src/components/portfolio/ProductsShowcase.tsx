@@ -106,7 +106,7 @@ export default function ProductsShowcase() {
                     {product.techStack.slice(0, 3).join(" · ")}
                   </span>
                   <span className="action-cue">
-                    Inspect {product.media.length} screens{" "}
+                    See {product.media.length} screens{" "}
                     <ArrowUpRight aria-hidden="true" size={16} />
                   </span>
                 </span>
