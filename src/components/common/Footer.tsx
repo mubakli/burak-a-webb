@@ -3,34 +3,29 @@ import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/portfolio";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="site-footer">
-      <div className="shell">
-        <div className="footer-main">
-          <div>
-            <p className="footer-name">Burak Asarcikli</p>
-            <p className="footer-description">
-              Developer by trade. Curious by nature.
-            </p>
-          </div>
-          <div className="footer-links">
-            <a href={siteConfig.github} target="_blank" rel="noreferrer">
-              GitHub <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
-            <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
-            <a href={`mailto:${siteConfig.email}`}>Email</a>
-            <a href={siteConfig.cv.english} download>CV</a>
-            <Link href="/contact">Contact</Link>
-          </div>
+      <div className="shell footer-inner">
+        <div className="footer-brand">
+          <strong>{siteConfig.name}</strong>
+          <span>Full-Stack Developer · Istanbul</span>
         </div>
-        <div className="footer-meta">
-          <p>© {currentYear} Burak Asarcikli</p>
-          <p>Built with care in Istanbul, Türkiye</p>
-        </div>
+
+        <nav className="footer-links" aria-label="Footer links">
+          <a href={siteConfig.github} target="_blank" rel="noreferrer">
+            GitHub <ArrowUpRight aria-hidden="true" size={14} />
+          </a>
+          <a href={siteConfig.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn <ArrowUpRight aria-hidden="true" size={14} />
+          </a>
+          <a href={`mailto:${siteConfig.email}`}>Email</a>
+          <a href={siteConfig.cv.english} download>
+            CV
+          </a>
+          <Link href="/learning" className="footer-quiet">
+            Learning lab
+          </Link>
+        </nav>
       </div>
     </footer>
   );

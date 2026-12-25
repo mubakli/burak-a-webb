@@ -1,21 +1,25 @@
+import type { ReactNode } from "react";
+
 type SectionHeadingProps = {
-  eyebrow: string;
+  id?: string;
   title: string;
   description?: string;
+  action?: ReactNode;
 };
 
 export default function SectionHeading({
-  eyebrow,
+  id,
   title,
   description,
+  action,
 }: SectionHeadingProps) {
   return (
     <div className="section-heading">
-      <p className="eyebrow">{eyebrow}</p>
-      <div className="section-heading-copy">
-        <h2>{title}</h2>
+      <div>
+        <h2 id={id}>{title}</h2>
         {description && <p>{description}</p>}
       </div>
+      {action}
     </div>
   );
 }
