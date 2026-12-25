@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/work/local-first-code-reviewer",
+        destination: "/projects",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
