@@ -1,20 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Bike,
-  FlaskConical,
-  Languages,
-  MapPin,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
+import ContactPanel from "@/components/portfolio/ContactPanel";
+import { education, siteConfig } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet Burak Asarcikli: full-stack developer, Computer Engineering student, cyclist, and curious mind based in Istanbul.",
+    "Meet Burak Asarcikli: full-stack developer, Computer Engineering student, and cyclist based in Istanbul.",
   alternates: { canonical: "/about" },
 };
 
@@ -39,135 +34,127 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <div className="personal-about">
-      <header className="about-personal-hero shell">
-        <div className="about-personal-copy">
-          <p className="about-personal-kicker">A little more context</p>
-          <h1>I like knowing how things fit together.</h1>
-          <div className="about-personal-intro">
-            <p>
+    <div className="page-flow shell">
+      <section className="bento-grid" aria-labelledby="about-title">
+        <div className="card hero-copy-card span-8">
+          <div>
+            <h1 id="about-title" className="page-h1">
+              I like knowing how things fit together.
+            </h1>
+            <p className="lead-copy">
               I&apos;m Burak, a full-stack developer and Computer Engineering
               student in Istanbul. I am most at home somewhere between a useful
               question and a working answer.
             </p>
-            <p>
+            <p className="body-copy" style={{ marginTop: 14 }}>
               Software is where that curiosity becomes practical. It lets me
               move between the visible and invisible parts of a system, learn
               why each decision exists, and leave the whole thing a little more
               understandable.
             </p>
           </div>
-          <Link className="ink-link" href="/experience">
-            See what I have worked on <ArrowRight aria-hidden="true" size={16} />
-          </Link>
+          <div className="button-row">
+            <Link className="button-primary" href="/experience">
+              See my experience <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+            <Link className="button-secondary" href="/projects">
+              Browse work
+            </Link>
+          </div>
         </div>
 
-        <div className="about-personal-photo">
-          <figure>
+        <figure className="card photo-story-card span-4" style={{ margin: 0 }}>
+          <div
+            className="hero-portrait-card"
+            style={{ flex: 1, border: 0, borderRadius: 0, boxShadow: "none" }}
+          >
             <Image
               src="/Myphoto.webp"
               alt="Burak smiling beside a collection of vintage computers"
               fill
               priority
-              sizes="(max-width: 820px) 100vw, 38vw"
+              sizes="(max-width: 960px) 100vw, 380px"
             />
-          </figure>
-          <span className="about-photo-caption">Naturally, I found the old computers.</span>
-        </div>
-      </header>
-
-      <section className="about-quick-facts">
-        <div className="shell">
-          <article>
-            <MapPin aria-hidden="true" size={18} />
-            <span>Based in</span>
-            <strong>Istanbul, Türkiye</strong>
-          </article>
-          <article>
-            <Languages aria-hidden="true" size={18} />
-            <span>Speaks</span>
-            <strong>Turkish / English</strong>
-          </article>
-          <article>
-            <span className="fact-mark" aria-hidden="true">B.Sc.</span>
-            <span>Studying</span>
-            <strong>Computer Engineering</strong>
-          </article>
-        </div>
+          </div>
+          <figcaption className="about-caption">
+            Naturally, I found the old computers.
+          </figcaption>
+        </figure>
       </section>
 
-      <section className="page-section shell about-principles">
+      <section className="bento-grid fact-row" aria-label="Quick facts">
+        <article className="card fact-card span-4">
+          <p className="fact-label">Based in</p>
+          <p className="fact-value">{siteConfig.location}</p>
+        </article>
+        <article className="card fact-card span-4">
+          <p className="fact-label">Languages</p>
+          <p className="fact-value">Turkish &amp; English</p>
+        </article>
+        <article className="card fact-card span-4">
+          <p className="fact-label">Studying</p>
+          <div>
+            <p className="fact-value">{education.degree}</p>
+            <p className="fact-sub">
+              {education.school}, {education.period} · GPA {education.gpa}
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section className="section-block" aria-label="How I work">
         <SectionHeading
-          eyebrow="01 / How I work"
-          title="Curiosity, with some ground rules."
-          description="These are not abstract values. They are habits shaped by following production problems across boundaries."
+          title="How I work"
+          description="Habits shaped by following production problems across frontend, backend, and data boundaries."
         />
         <div className="principles-grid">
-          {principles.map((principle, index) => (
-            <article key={principle.title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h2>{principle.title}</h2>
-              <p>{principle.copy}</p>
+          {principles.map((principle) => (
+            <article className="card principle-card" key={principle.title}>
+              <h3>{principle.title}</h3>
+              <p className="body-copy">{principle.copy}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="about-beyond">
-        <div className="shell">
-          <div className="about-beyond-heading">
-            <p>02 / Away from the keyboard</p>
-            <h2>Different ways of paying attention.</h2>
-          </div>
+      <section className="section-block" aria-label="Outside work">
+        <SectionHeading
+          title="Outside work"
+          description="Different ways of paying attention away from the keyboard."
+        />
+        <div className="bento-grid">
+          <article className="card photo-story-card span-7">
+            <div className="photo-story-media photo-story-wide">
+              <Image
+                src="/cycling-road.jpg"
+                alt="Two bicycles resting on a forest road"
+                fill
+                sizes="(max-width: 960px) 100vw, 660px"
+              />
+            </div>
+            <div className="photo-story-body">
+              <h3>On the road</h3>
+              <p className="body-copy">
+                I cycle for distance, quiet, and the view that only arrives
+                after the climb. It is equal parts movement and reset.
+              </p>
+            </div>
+          </article>
 
-          <div className="about-beyond-grid">
-            <article>
-              <figure>
-                <Image
-                  src="/cycling-road.jpg"
-                  alt="Two bicycles resting on a forest road"
-                  fill
-                  sizes="(max-width: 820px) 100vw, 58vw"
-                />
-              </figure>
-              <div>
-                <Bike aria-hidden="true" size={24} />
-                <h3>On the road</h3>
-                <p>
-                  I cycle for distance, quiet, and the view that only arrives
-                  after the climb. It is equal parts movement and reset.
-                </p>
-              </div>
-            </article>
-            <article>
-              <figure>
-                <Image
-                  src="/perfume-mockup.jpg"
-                  alt="A warm fragrance workshop scene"
-                  fill
-                  sizes="(max-width: 820px) 100vw, 35vw"
-                />
-              </figure>
-              <div>
-                <FlaskConical aria-hidden="true" size={23} />
-                <h3>In the details</h3>
-                <p>
-                  Fragrance keeps me curious about memory, composition, and the
-                  character created by details that are easy to overlook.
-                </p>
-              </div>
-            </article>
-          </div>
+          <article className="card text-story-card span-5">
+            <p className="fact-label">Fragrance</p>
+            <h3>In the details</h3>
+            <p className="body-copy">
+              Fragrance keeps me curious about memory, composition, and the
+              character created by details that are easy to overlook.
+            </p>
+          </article>
         </div>
       </section>
 
-      <section className="about-next shell">
-        <p>Enough about me.</p>
-        <h2>What are you working on?</h2>
-        <Link href="/contact">
-          Start a conversation <ArrowUpRight aria-hidden="true" size={20} />
-        </Link>
-      </section>
+      <div className="section-block">
+        <ContactPanel heading="What are you working on?" />
+      </div>
     </div>
   );
 }
