@@ -43,20 +43,46 @@ export default function ContactForm() {
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="form-field">
         <label htmlFor="name">Name</label>
-        <input id="name" name="name" type="text" autoComplete="name" maxLength={100} required />
+        <input
+          id="name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          maxLength={100}
+          required
+        />
       </div>
       <div className="form-field">
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" autoComplete="email" maxLength={200} required />
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          maxLength={200}
+          required
+        />
       </div>
       <div className="form-field">
-        <label htmlFor="message">What would you like to discuss?</label>
-        <textarea id="message" name="message" rows={6} maxLength={5000} required />
+        <label htmlFor="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          rows={5}
+          maxLength={5000}
+          required
+        />
       </div>
-      <button className="button-primary" type="submit" disabled={status.state === "submitting"}>
-        {status.state === "submitting" ? "Sending..." : "Send message"}
-        <Send aria-hidden="true" size={15} />
-      </button>
+      <div>
+        <button
+          className="button-primary"
+          type="submit"
+          disabled={status.state === "submitting"}
+        >
+          {status.state === "submitting" ? "Sending..." : "Send message"}
+          <Send aria-hidden="true" size={16} />
+        </button>
+      </div>
       <p className="form-status" data-state={status.state} aria-live="polite">
         {status.message}
       </p>

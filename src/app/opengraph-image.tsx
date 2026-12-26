@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Burak Asarcikli, developer by trade and curious by nature";
+export const alt = "Burak Asarcikli, Full-Stack Developer in Istanbul";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -11,91 +11,109 @@ export default function OpenGraphImage() {
         width: "100%",
         height: "100%",
         display: "flex",
-        color: "#f1eadb",
-        background: "#0b0d0f",
+        background: "#F3F6FB",
+        color: "#0E1A2B",
+        padding: "48px",
         fontFamily: "sans-serif",
       }}
     >
       <div
         style={{
-          width: "74%",
+          width: "100%",
+          height: "100%",
           display: "flex",
-          flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px",
+          background: "#FFFFFF",
+          border: "2px solid #D9E2EF",
+          borderRadius: "28px",
+          overflow: "hidden",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 20 }}>
-          <span
-            style={{
-              width: 38,
-              height: 38,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: "50%",
-              color: "#0b0d0f",
-              background: "#c9f36b",
-              fontSize: 12,
-              fontWeight: 700,
-            }}
-          >
-            B/A
-          </span>
-          <span>Burak Asarcikli</span>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: 83, fontWeight: 650, letterSpacing: "-5px", lineHeight: 0.9 }}>
-            Developer
-          </span>
-          <span style={{ color: "#9a9c98", fontSize: 83, letterSpacing: "-5px", lineHeight: 0.9 }}>
-            by trade.
-          </span>
-          <span style={{ color: "#c9f36b", fontSize: 83, fontWeight: 650, letterSpacing: "-5px", lineHeight: 0.9 }}>
-            Curious by nature.
-          </span>
-        </div>
-
-        <div style={{ display: "flex", gap: 26, color: "#9a9c98", fontSize: 16 }}>
-          <span>Full-stack engineering</span>
-          <span>Cycling</span>
-          <span>Fragrance</span>
-          <span>Istanbul</span>
-        </div>
-      </div>
-
-      <div
-        style={{
-          width: "26%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "52px 42px",
-          color: "#0b0d0f",
-          background: "#2942d3",
-        }}
-      >
-        <span style={{ color: "#f1eadb", fontSize: 15 }}>PERSONAL SPACE / 2026</span>
         <div
           style={{
-            width: 170,
-            height: 170,
+            width: "70%",
             display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            border: "1px solid #c9f36b",
-            borderRadius: "50%",
-            color: "#c9f36b",
-            fontSize: 18,
-            transform: "rotate(-10deg)",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "56px",
           }}
         >
-          IST / TR
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 22, fontWeight: 600 }}>
+            <span
+              style={{
+                width: 42,
+                height: 42,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: "12px",
+                color: "#FFFFFF",
+                background: "#1D4FD7",
+                fontSize: 16,
+                fontWeight: 700,
+              }}
+            >
+              BA
+            </span>
+            <span>Burak Asarcikli</span>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <span
+              style={{
+                fontSize: 56,
+                fontWeight: 600,
+                letterSpacing: "-2px",
+                lineHeight: 1.08,
+                color: "#0E1A2B",
+              }}
+            >
+              Full-stack developer who follows problems end to end.
+            </span>
+            <span style={{ fontSize: 24, lineHeight: 1.45, color: "#45546A" }}>
+              PostgreSQL, .NET, TypeScript, React &amp; Next.js in Istanbul.
+            </span>
+          </div>
+
+          <div style={{ display: "flex", gap: 12, fontSize: 18, color: "#1D4FD7", fontWeight: 600 }}>
+            <span style={{ padding: "8px 16px", borderRadius: 999, background: "#E9F0FC" }}>
+              Fabrikod
+            </span>
+            <span style={{ padding: "8px 16px", borderRadius: 999, background: "#E9F0FC" }}>
+              Fuyabe Software
+            </span>
+            <span style={{ padding: "8px 16px", borderRadius: 999, background: "#E9F0FC" }}>
+              Istanbul Medeniyet University
+            </span>
+          </div>
         </div>
-        <span style={{ color: "#f1eadb", fontSize: 18, lineHeight: 1.4 }}>
-          Work, interests, and life beyond the screen.
-        </span>
+
+        <div
+          style={{
+            width: "30%",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "56px 40px",
+            background: "#0C2260",
+            color: "#FFFFFF",
+          }}
+        >
+          <span style={{ color: "#DCE7FF", fontSize: 18, fontWeight: 600 }}>
+            Portfolio
+          </span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <span style={{ fontSize: 48, fontWeight: 600, letterSpacing: "-1.5px" }}>
+              30,000+
+            </span>
+            <span style={{ color: "#DCE7FF", fontSize: 20, lineHeight: 1.4 }}>
+              Monthly active users on Tercih Rehberim (Fuyabe, 2025).
+            </span>
+          </div>
+          <span style={{ color: "#DCE7FF", fontSize: 18 }}>
+            burak-asarcikli.vercel.app
+          </span>
+        </div>
       </div>
     </div>,
     size,

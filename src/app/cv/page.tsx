@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Download, Mail } from "lucide-react";
 import {
+  caseStudies,
+  education,
+  experiences,
+  otherProjects,
   professionalSummary,
   siteConfig,
   skillGroups,
@@ -12,56 +16,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cv" },
 };
 
-const cvExperiences = [
-  {
-    company: "Fabrikod",
-    role: "Full-Stack Developer Intern",
-    period: "June 2026 - Present",
-    contributions: [
-      "Developed and shipped an end-to-end analytics dashboard for an enterprise document-management platform, covering national, provincial, organizational, personnel, and time-period views.",
-      "Implemented frontend interfaces and backend data flows for operational metrics, period comparisons, geographic breakdowns, and organizational performance views.",
-      "Fixed a cross-table consistency bug where deleting an upload left its related document included in statistics, preventing stale records from affecting reported metrics.",
-      "Extended permission-aware UI behavior, resolved production table and layout issues, and contributed within the product's established layered architecture.",
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "HeroUI",
-      ".NET",
-      "ASP.NET Core",
-      "PostgreSQL",
-    ],
-  },
-  {
-    company: "Fuyabe Software",
-    role: "Full-Stack Developer",
-    period: "May 2025 - May 2026",
-    contributions: [
-      "Delivered full-stack features for a production university-preference platform serving student, advisor, administrator, and partner workflows.",
-      "Built authentication and access flows including Google Sign-In, OTP verification, role-based access, email/SMS integrations, filtering, pagination, and administrative interfaces.",
-      "Developed a pipeline for annual ÖSYM Excel datasets that normalized records, connected programs across academic years, and surfaced renamed or discontinued programs for human review.",
-      "Automated a previously manual annual data-preparation workflow, saving approximately two working days per update cycle.",
-      "Containerized applications and maintained GitHub Actions pipelines for automated deployments to an Azure-hosted server.",
-    ],
-    technologies: [
-      "TypeScript",
-      "Next.js",
-      "Bun",
-      "Hono",
-      "PostgreSQL",
-      "Docker",
-      "GitHub Actions",
-      "Azure",
-    ],
-  },
-];
-
-const reviewerContributions = [
-  "Developing a local-first developer tool that reviews staged Git changes before commit through a Go CLI and VS Code integration.",
-  "Designed a diff-first workflow with separate correctness and security review paths, lightweight security triage, and selective repository context.",
-  "Using the tool in personal development workflows and iterating on its behavior based on practical review results.",
-];
+const graduationProject = caseStudies.find(
+  ({ slug }) => slug === "risk-adaptive-agent-security",
+);
 
 export default function CvPage() {
   return (
@@ -78,6 +35,9 @@ export default function CvPage() {
           <div>
             <h1>Burak Asarcikli</h1>
             <p>Full-Stack Developer</p>
+            <p className="cv-availability">
+              {siteConfig.availability} · {siteConfig.workModes}
+            </p>
           </div>
           <address>
             Istanbul, Türkiye<br />
@@ -106,7 +66,7 @@ export default function CvPage() {
 
         <section className="cv-section">
           <h2>Professional Experience</h2>
-          {cvExperiences.map((experience) => (
+          {experiences.map((experience) => (
             <article className="cv-role" key={experience.company}>
               <header>
                 <div>
@@ -115,6 +75,7 @@ export default function CvPage() {
                 </div>
                 <time>{experience.period}</time>
               </header>
+              <p>{experience.context}</p>
               <ul>
                 {experience.contributions.map((contribution) => (
                   <li key={contribution}>{contribution}</li>
@@ -128,34 +89,77 @@ export default function CvPage() {
         </section>
 
         <section className="cv-section cv-project">
-          <h2>Selected Project</h2>
+          <h2>Projects</h2>
+          {graduationProject && (
+            <article className="cv-role">
+              <header>
+                <div>
+                  <h3>{graduationProject.title}</h3>
+                  <p>{graduationProject.type}, team of 3 · Backend and integration lead</p>
+                </div>
+                <time>Expected June 2027</time>
+              </header>
+              <ul>
+                <li>{graduationProject.summary}</li>
+                <li>
+                  Sandboxed agent runs complete invoice payments end to end, with
+                  results verified against bank records.
+                </li>
+              </ul>
+              <p className="cv-role-tech">
+                <strong>Technology:</strong> {graduationProject.technologies.join(", ")}
+              </p>
+            </article>
+          )}
+          {otherProjects.map((project) => (
+            <article className="cv-role" key={project.title}>
+              <header>
+                <div>
+                  <h3>{project.title}</h3>
+                  <p>{project.context}</p>
+                </div>
+                {project.status && <time>{project.status}</time>}
+              </header>
+              <ul>
+                {project.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <p className="cv-role-tech">
+                <strong>Technology:</strong> {project.technologies.join(", ")}
+              </p>
+            </article>
+          ))}
           <article className="cv-role">
             <header>
               <div>
-                <h3>Local-First Code Reviewer</h3>
-                <p>Personal developer tool</p>
+                <h3>Hotel Guest Survey</h3>
+                <p>demanorhotel.com/en/opinions</p>
               </div>
-              <time>Go · TypeScript · Git · LLM APIs · VS Code</time>
             </header>
             <ul>
-              {reviewerContributions.map((contribution) => (
-                <li key={contribution}>{contribution}</li>
-              ))}
+              <li>
+                Built and deployed a four-language, mobile-friendly guest survey
+                for a hotel, with Excel export for staff.
+              </li>
             </ul>
+            <p className="cv-role-tech">
+              <strong>Technology:</strong> Next.js, TypeScript, MongoDB
+            </p>
           </article>
         </section>
 
         <section className="cv-section cv-two-column">
           <div>
             <h2>Education</h2>
-            <h3>Istanbul Medeniyet University</h3>
-            <p>B.Sc. in Computer Engineering</p>
-            <p>2023 - 2027 (Expected) · GPA: 3.25 / 4.00</p>
+            <h3>{education.school}</h3>
+            <p>{education.degree}</p>
+            <p>{education.period} · GPA: {education.gpa}</p>
           </div>
           <div>
             <h2>Languages</h2>
             <p>Turkish · Native</p>
-            <p>English · Upper-Intermediate (B2)</p>
+            <p>English · B2</p>
           </div>
         </section>
 

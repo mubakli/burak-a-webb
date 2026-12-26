@@ -11,49 +11,85 @@ export const metadata: Metadata = {
 };
 
 const contactLinks = [
-  { label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}`, icon: Mail },
-  { label: "LinkedIn", value: "burak-asarcikli", href: siteConfig.linkedin, icon: Linkedin },
-  { label: "GitHub", value: "mubakli", href: siteConfig.github, icon: Github },
-];
+  {
+    label: "Email",
+    value: siteConfig.email,
+    href: `mailto:${siteConfig.email}`,
+    icon: Mail,
+    external: false,
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/burak-asarcikli",
+    href: siteConfig.linkedin,
+    icon: Linkedin,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: "github.com/mubakli",
+    href: siteConfig.github,
+    icon: Github,
+    external: true,
+  },
+] as const;
 
 export default function ContactPage() {
   return (
-    <div className="identity-page contact-page shell">
-      <header>
-        <p className="eyebrow">Contact</p>
-        <h1>Let&apos;s talk about useful software.</h1>
-        <p>
-          I am open to full-stack development opportunities and conversations
-          with teams building production web applications.
+    <div className="page-flow shell">
+      <header className="page-hero">
+        <h1 className="page-h1">Contact</h1>
+        <p className="lead-copy">
+          I am open to full-stack engineering roles and conversations with teams
+          building production web applications.
+        </p>
+        <p className="muted-meta">
+          {siteConfig.availability} · {siteConfig.workModes}
         </p>
       </header>
 
-      <div className="contact-grid">
-        <div className="contact-links">
-          {contactLinks.map(({ label, value, href, icon: Icon }) => (
-            <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} key={label}>
-              <Icon aria-hidden="true" size={18} />
-              <span>
-                <small>{label}</small>
-                {value}
+      <div className="contact-layout">
+        <section className="card" aria-label="Direct contact links">
+          <div className="contact-links-list">
+            {contactLinks.map(({ label, value, href, icon: Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
+                className="contact-link-card"
+              >
+                <span className="contact-link-left">
+                  <span className="contact-link-icon" aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
+                  <span>
+                    <span className="contact-link-label">{label}</span>
+                    <span className="contact-link-value">{value}</span>
+                  </span>
+                </span>
+                <ArrowUpRight aria-hidden="true" size={18} />
+              </a>
+            ))}
+
+            <a href={siteConfig.cv.english} download className="contact-link-card">
+              <span className="contact-link-left">
+                <span className="contact-link-icon" aria-hidden="true">
+                  <Download size={18} />
+                </span>
+                <span>
+                  <span className="contact-link-label">Curriculum vitae</span>
+                  <span className="contact-link-value">Download English CV (PDF)</span>
+                </span>
               </span>
-              <ArrowUpRight aria-hidden="true" size={16} />
+              <ArrowUpRight aria-hidden="true" size={18} />
             </a>
-          ))}
-          <a href={siteConfig.cv.english} download>
-            <Download aria-hidden="true" size={18} />
-            <span>
-              <small>Curriculum vitae</small>
-              English CV
-            </span>
-            <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
-          <p className="cv-language-note">
-            English is currently available. The CV interface is prepared for a
-            Turkish version when it is added.
-          </p>
-        </div>
-        <ContactForm />
+          </div>
+        </section>
+
+        <section className="card" aria-label="Send a message">
+          <ContactForm />
+        </section>
       </div>
     </div>
   );

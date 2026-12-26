@@ -6,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function ChallengesLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <div className="legacy-dark-page">{children}</div>;
 }

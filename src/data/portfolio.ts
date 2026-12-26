@@ -6,6 +6,8 @@ export const siteConfig = {
   email: "brkasarcikli@outlook.com",
   github: "https://github.com/mubakli",
   linkedin: "https://www.linkedin.com/in/burak-asarcikli",
+  availability: "Available 3-4 days a week, full-time from June 2027",
+  workModes: "On-site, hybrid or remote",
   cv: {
     english: "/burak-asarcikli-cv-en.pdf",
     turkish: null,
@@ -30,24 +32,15 @@ export const experiences: Experience[] = [
     role: "Full-Stack Developer Intern",
     period: "June 2026 - Present",
     context:
-      "Contributing to an established enterprise document-management application across its Next.js frontend and .NET backend.",
+      "Long-term internship on a document-management platform used by staff at a public institution, in a team that iterates on the institution's feedback.",
     contributions: [
-      "Developed and shipped an end-to-end operational analytics dashboard spanning national, provincial, organizational, personnel, and time-period views.",
-      "Worked through the existing layered architecture, authorization infrastructure, and service/repository patterns rather than replacing established conventions.",
-      "Resolved a cross-table consistency issue where deleted uploads could leave related documents affecting reported statistics.",
-      "Implemented permission-aware UI actions and corrected table overflow and layout issues.",
+      "Built a reporting dashboard with progress by province and office, period-over-period trends, and activity per user, where staff could previously see only the number of uploaded pages.",
+      "Fixed page-count, file-metadata, and soft-delete bugs that made statistics disagree across related tables.",
+      "Build user and permission services and the role-aware interfaces that depend on them.",
     ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "HeroUI",
-      ".NET",
-      "ASP.NET Core",
-      "PostgreSQL",
-    ],
+    technologies: ["C#", "ASP.NET Core", "EF Core", "PostgreSQL", "React", "Next.js"],
     featuredWork: {
-      label: "Enterprise analytics dashboard",
+      label: "Reporting dashboard",
       href: "/work/enterprise-analytics-dashboard",
     },
   },
@@ -56,20 +49,21 @@ export const experiences: Experience[] = [
     role: "Full-Stack Developer",
     period: "May 2025 - May 2026",
     context:
-      "Built and maintained a production university-preference platform used by students, advisors, administrators, and partner organizations.",
+      "One of three core developers on Tercih Rehberim, a university-preference platform with 30,000+ monthly active users and peaks of 4,000+ within 30 minutes.",
     contributions: [
-      "Delivered frontend features, REST APIs, relational data models, authentication, role-based workflows, filtering, pagination, and administrative interfaces.",
-      "Built an annual ÖSYM data-processing workflow that normalized Excel data, associated yearly records, and surfaced ambiguous cases for manual review.",
-      "Integrated Google Sign-In, OTP verification, email, and SMS flows into role-aware user journeys.",
-      "Containerized applications, maintained GitHub Actions pipelines, and supported deployment and troubleshooting on an Azure-hosted server.",
+      "Delivered end-to-end features: role-based authorization, Google sign-in, email/SMS OTP, preference lists with Excel export, and AI-assisted preference analysis with rate limiting.",
+      "Moved all of the company's applications (5+) from PM2 to Docker and streamlined their CI/CD, making releases consistent and services easier to scale. Set up Linux servers on Azure.",
+      "Automated ÖSYM (national placement) data ingestion and matching, replacing about two days of manual work per update.",
+      "Built a tool that uses an LLM API to carry changes from the Turkish website to its separate English codebase and opens a pull request for review, replacing roughly 5 hours of manual work per week.",
+      "Reduced load on reporting APIs by reworking queries and pagination, and helped trace a blank-screen bug to CDN caching.",
+      "Reviewed code, mentored interns, and worked directly with a client to resolve production issues.",
     ],
     technologies: [
       "TypeScript",
-      "Next.js",
-      "React",
       "Bun",
       "Hono",
       "PostgreSQL",
+      "Next.js",
       "Docker",
       "GitHub Actions",
       "Azure",
@@ -92,6 +86,8 @@ export type CaseStudy = {
   title: string;
   type: string;
   organization: string;
+  /** One-line opener that says why the problem is interesting. */
+  hook: string;
   summary: string;
   result: string;
   technologies: string[];
@@ -105,21 +101,22 @@ export const caseStudies: CaseStudy[] = [
     title: "ÖSYM Annual Data Pipeline",
     type: "Production work",
     organization: "Fuyabe Software",
+    hook: "Every year the same universities come back slightly different.",
     summary:
       "Turning annually published spreadsheet data into reliable, historically connected application records without hiding uncertain matches.",
     result:
-      "Automated a previously manual annual workflow and saved approximately two working days during an update cycle.",
+      "Replaced about two days of manual work per update, with uncertain matches still going to a person.",
     technologies: ["TypeScript", "Excel processing", "PostgreSQL", "Relational data modeling"],
     sections: [
       {
         title: "Problem",
         body:
-          "ÖSYM publishes yearly university and program information in Excel files whose structure does not map directly to the application's relational model. The application also needs to preserve history, not simply replace one year's data with the next.",
+          "Once a year, ÖSYM publishes the data that Turkish students build their university choices on, as Excel files. Someone had to reshape those files by hand and load them into the platform, which took about two days of intense work. And the new year could not simply replace the old one, because the platform keeps each program's history.",
       },
       {
         title: "Constraints",
         body:
-          "A program's identity is not always stable across years. Departments can be renamed, discontinued, introduced, or published with changed identifiers, so an apparently convenient automatic match can corrupt historical relationships.",
+          "The hard part is not reading Excel. It is identity. Departments get renamed, closed, opened, or published under a new code. Match too eagerly and you quietly attach one program's history to another, and nobody notices until a student does.",
       },
       {
         title: "Approach",
@@ -134,22 +131,23 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Edge cases",
         body:
-          "Ambiguous or unusual records are surfaced in a human-readable review output. The workflow intentionally asks for a decision instead of silently making a risky assumption.",
+          "When the pipeline is not sure, it says so. Ambiguous records land in a readable review list and wait for a person, because a question is cheaper than a wrong answer that looks right.",
       },
       {
         title: "Result",
         body:
-          "The pipeline automated a previously manual process and saved approximately two working days in an annual update cycle while retaining a deliberate manual checkpoint for uncertain data.",
+          "The pipeline replaced a manual process that took about two days per update, while keeping a deliberate manual checkpoint for uncertain data.",
       },
     ],
   },
   {
     slug: "enterprise-analytics-dashboard",
-    title: "Enterprise Analytics Dashboard",
+    title: "Reporting Dashboard",
     type: "Production work",
     organization: "Fabrikod",
+    hook: "From a single number to the whole picture.",
     summary:
-      "An end-to-end statistics experience for a document-management product, implemented within an established application architecture.",
+      "Progress by province and office, trends over time, and activity per user, for a platform where staff could previously see only uploaded page counts.",
     result:
       "Merged and used in production, with reporting corrected so stale document records no longer affect the relevant statistics.",
     technologies: ["Next.js", "TypeScript", "ASP.NET Core", "PostgreSQL", "HeroUI"],
@@ -157,12 +155,12 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Problem",
         body:
-          "The product needed operational statistics at several organizational levels, including national, provincial, directorate, and personnel views, along with time comparisons and document/upload metrics.",
+          "Staff at a public institution could see only the number of uploaded pages. They needed progress by province and office, comparisons between periods, and activity per user.",
       },
       {
         title: "My contribution",
         body:
-          "As a full-stack developer intern, I implemented the feature across the frontend and backend data flow while adapting to the product's existing authorization and layered application structure.",
+          "I built the feature end to end, from the queries to the charts, inside the product's existing authorization model and layered architecture.",
       },
       {
         title: "Frontend",
@@ -177,94 +175,159 @@ export const caseStudies: CaseStudy[] = [
       {
         title: "Consistency work",
         body:
-          "Uploaded records and their documents were represented separately. Deleting an upload could leave its associated document in the statistical flow, so deleted data continued to influence metrics. I traced the issue across those relationships and corrected the deletion/statistics behavior.",
+          "Some numbers refused to add up. Uploads and their documents lived in separate tables, so deleting an upload could leave its document behind, still being counted. I followed the ghost records across those tables and fixed how deletion and statistics work together.",
       },
       {
         title: "Production result",
         body:
-          "The completed feature was merged and is used in production. This work was a contribution within the existing platform, not a redesign of its overall architecture.",
+          "The dashboard is in production. Staff who used to see one number can now see progress by province and office, and how each period compares with the last.",
       },
     ],
   },
   {
-    slug: "local-first-code-reviewer",
-    title: "Local-First Code Reviewer",
-    type: "Personal developer tool",
-    organization: "Active experiment",
+    slug: "risk-adaptive-agent-security",
+    title: "Risk-Adaptive Security for Financial Agents",
+    type: "Graduation project",
+    organization: "Istanbul Medeniyet University, team of 3",
+    hook: "What happens when the AI holding the wallet gets talked into something?",
     summary:
-      "Developing and iterating on a local-first tool that reviews staged Git changes before commit through a Go CLI and VS Code integration.",
+      "A security gateway between an LLM payment agent and a simulated bank that checks every tool call and can only tighten the agent's permissions.",
     result:
-      "A working, actively evolving review workflow shaped around pre-commit feedback, focused diffs, and selective use of deeper analysis.",
-    technologies: ["Go", "TypeScript", "Git", "VS Code Extension APIs", "LLM APIs"],
-    repository: "https://github.com/mubakli/code-review",
+      "In progress, expected June 2027. Sandboxed agent runs already complete invoice payments end to end.",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "MCP", "LangGraph", "Cedar", "OpenShell", "Docker"],
     sections: [
       {
-        title: "Why I built it",
+        title: "Problem",
         body:
-          "PR-only review tools provide feedback after code has already been pushed and assembled into a pull request. I wanted a shorter feedback loop: review the change while it is still staged locally and easy to revise.",
+          "Give an LLM agent the ability to pay invoices and you have also given it to anyone who can slip a sentence into what the agent reads. A fixed policy sets the outer limits, but it does not notice when a session that started normally begins to drift.",
       },
       {
-        title: "Workflow",
+        title: "Approach",
         body:
-          "The tool starts with the staged Git diff rather than sending an entire repository. It can obtain surrounding context selectively when a focused review needs more information.",
-      },
-      {
-        title: "Product decisions",
-        body:
-          "The current direction separates correctness review from security review and uses a cheaper security triage step before deciding whether more expensive analysis is warranted.",
+          "The agent never touches the bank directly. Every tool call has to get past a gateway that asks two questions: is this allowed, and does this session still look normal?",
         points: [
-          "Diff-first analysis to keep reviews focused.",
-          "Less unnecessary source-code exposure and token usage.",
-          "Selective context gathering rather than whole-repository submission.",
-          "Correctness and security treated as different review concerns.",
+          "Cedar policies decide whether the call is allowed at all.",
+          "A behavioral risk engine watches the session and can tighten permissions, never loosen them.",
+          "The bank is simulated, so attacks and failures can be tested safely.",
         ],
+      },
+      {
+        title: "My role",
+        body:
+          "I am the backend and integration lead in a team of three.",
       },
       {
         title: "Current state",
         body:
-          "The project currently includes a Go CLI and VS Code integration. It is new, in active iteration, and its workflow is changing based on actual use.",
+          "Sandboxed agent runs complete invoice payments end to end, and results are verified against the bank's own records. The project is still in development and is due in June 2027.",
+      },
+    ],
+  },
+  {
+    slug: "bilingual-site-sync",
+    title: "Turkish to English Site Sync",
+    type: "Production work",
+    organization: "Fuyabe Software",
+    hook: "Two websites, two codebases, one change to make.",
+    summary:
+      "A tool that carries changes from a Turkish website to its separate English codebase with an LLM API, then opens a pull request for review.",
+    result:
+      "Replaced roughly 5 hours of manual copying and translation per week.",
+    technologies: ["LLM API", "GitHub pull requests", "Automation"],
+    sections: [
+      {
+        title: "Problem",
+        body:
+          "The company's Turkish and English websites lived in separate codebases, so every change was made twice: once for real, and once more as copy, translate, paste. It was slow, dull, and easy to forget.",
       },
       {
-        title: "How it is being built",
+        title: "Approach",
         body:
-          "The implementation has been developed heavily with AI-assisted workflows. The problem framing and several product decisions are mine, while substantial architecture and implementation details were proposed or produced with AI assistance.",
+          "I built a tool that does the second round itself. It picks up changes from the Turkish site, uses an LLM API to adapt them to the English project, and opens a pull request with the result.",
       },
       {
-        title: "What I am learning",
+        title: "Keeping a person in the loop",
         body:
-          "The project is helping me evaluate product tradeoffs around context, cost, privacy, and review timing while also building practical exposure to Go and extension development.",
+          "The tool proposes changes and does not publish them. Each update arrives as a normal pull request, so someone reviews it before it is merged.",
+      },
+      {
+        title: "Result",
+        body:
+          "It replaced roughly 5 hours of manual copying and translation per week. That figure is my estimate from doing the work by hand, not a measured benchmark.",
       },
     ],
   },
 ];
 
 export const skillGroups = [
-  { title: "Core languages", items: ["TypeScript", "C#", "JavaScript", "SQL"] },
+  { title: "Languages", items: ["C#", "TypeScript", "JavaScript", "SQL", "Python"] },
   {
-    title: "Backend",
-    items: ["ASP.NET Core", "Entity Framework Core", "Bun", "Hono", "REST APIs"],
-  },
-  { title: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "HeroUI"] },
-  { title: "Data", items: ["PostgreSQL", "Relational data modeling"] },
-  {
-    title: "Architecture & practices",
+    title: "Backend & data",
     items: [
-      "Dependency Injection",
-      "SOLID principles",
-      "Layered architecture",
-      "Service / Repository patterns",
+      "ASP.NET Core",
+      "EF Core",
+      "Node.js",
+      "Bun",
+      "Hono",
+      "REST APIs",
+      "PostgreSQL",
+      "MongoDB",
+      "Drizzle",
+      "Prisma",
+      "Sequelize",
     ],
   },
+  { title: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "React Native", "Expo"] },
   {
-    title: "Delivery & tools",
-    items: ["Docker", "Docker Compose", "GitHub Actions", "Git", "Linux", "Nginx", "Azure"],
+    title: "Delivery",
+    items: ["Docker", "GitHub Actions", "CI/CD", "Linux", "Nginx", "Azure (virtual machines)", "Git"],
   },
   {
-    title: "Additional exposure",
-    items: ["Go", "LLM APIs", "VS Code Extension Development"],
-    secondary: true,
+    title: "AI & data processing",
+    items: ["LLM API integration", "pandas", "scikit-learn", "PyTorch (coursework)"],
   },
+  { title: "Basic knowledge", items: ["Kotlin", "Go", "Java"], secondary: true },
 ] as const;
+
+export type OtherProject = {
+  title: string;
+  status?: string;
+  context: string;
+  hook: string;
+  description: string;
+  points: readonly string[];
+  technologies: readonly string[];
+  href?: string;
+};
+
+export const otherProjects: readonly OtherProject[] = [
+  {
+    title: "Multi-Tenant Scheduling Platform",
+    status: "In development",
+    context: "Own product, with a partner",
+    hook: "Two people want the same slot. Only one can have it.",
+    description:
+      "A scheduling product designed so that the database itself rules out double bookings and keeps every organization's data apart. I lead the technical planning, from feature scope to system architecture.",
+    points: [
+      "Designed a 33-table PostgreSQL schema with row-level security and constraints that prevent double bookings.",
+      "Set up a modular Spring Boot server and a native iOS client sharing one OpenAPI contract, with integration tests in CI.",
+    ],
+    technologies: ["Kotlin", "Spring Boot", "PostgreSQL", "SwiftUI"],
+  },
+  {
+    title: "Phishing Email Detection",
+    context: "Deep learning course project, team of 3",
+    hook: "Does the model learn phishing, or just the dataset?",
+    description:
+      "We trained three generations of models, TF-IDF, BiLSTM, and DistilBERT, then tested them on a phishing source they had never seen. The scores that looked excellent did not survive the trip. I owned the data preparation.",
+    points: [
+      "Built a deduplicated, leakage-checked dataset of 42,800 emails from six public sources.",
+      "Best F1 was 0.99, but recall fell to 0.22 on a phishing source the models had not seen.",
+    ],
+    technologies: ["Python", "PyTorch", "scikit-learn"],
+    href: "https://github.com/mubakli/phishing-email-detection",
+  },
+];
 
 type ArchiveProject = {
   title: string;
@@ -302,5 +365,12 @@ export const archiveProjects: readonly ArchiveProject[] = [
   },
 ] as const;
 
+export const education = {
+  school: "Istanbul Medeniyet University",
+  degree: "B.Sc. in Computer Engineering",
+  period: "2023 - 2027 (Expected)",
+  gpa: "3.39 / 4.00",
+} as const;
+
 export const professionalSummary =
-  "Full-Stack Developer and Computer Engineering student with 1+ year of professional experience shipping production web applications across frontend, backend, data, and deployment. Experienced with C#/.NET, TypeScript, React/Next.js, and PostgreSQL, with hands-on work in Docker, CI/CD, and Azure deployments. I follow problems end to end, from relational data models and backend behavior to user-facing features and delivery, while developing deeper judgment in software architecture.";
+  "Final-year Computer Engineering student with over a year of experience building production web applications in C#/ASP.NET Core and TypeScript, including a platform with 30,000+ monthly active users. Works across the stack, from data modeling and architecture to APIs and user interfaces.";

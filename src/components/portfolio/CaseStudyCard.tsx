@@ -1,34 +1,36 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { CaseStudy } from "@/data/portfolio";
-import Tags from "@/components/common/Tags";
+import CaseVisual from "@/components/portfolio/CaseVisual";
 
-export default function CaseStudyCard({
-  caseStudy,
-  index,
-}: {
+type CaseStudyCardProps = {
   caseStudy: CaseStudy;
-  index: number;
-}) {
+};
+
+export default function CaseStudyCard({ caseStudy }: CaseStudyCardProps) {
   return (
-    <article className="case-card">
-      <div className="case-meta">
-        <span>{String(index + 1).padStart(2, "0")}</span>
-        <span>{caseStudy.type}</span>
+    <Link
+      href={`/work/${caseStudy.slug}`}
+      className="card card-interactive case-card"
+    >
+      <div className="case-card-content">
+        <div>
+          <p className="case-card-org">
+            {caseStudy.organization} · {caseStudy.type}
+          </p>
+          <h3>{caseStudy.title}</h3>
+          <p className="card-hook">{caseStudy.hook}</p>
+          <p className="case-card-summary">{caseStudy.summary}</p>
+        </div>
+
+        <div className="case-card-result">{caseStudy.result}</div>
       </div>
-      <div className="case-copy">
-        <p>{caseStudy.organization}</p>
-        <h3>{caseStudy.title}</h3>
-        <p>{caseStudy.summary}</p>
-      </div>
-      <div className="case-result">
-        <p className="detail-label">Result</p>
-        <p>{caseStudy.result}</p>
-      </div>
-      <Tags items={caseStudy.technologies} />
-      <Link className="case-link" href={`/work/${caseStudy.slug}`} aria-label={`Read ${caseStudy.title} case study`}>
-        View case study <ArrowUpRight aria-hidden="true" size={16} />
-      </Link>
-    </article>
+
+      <CaseVisual slug={caseStudy.slug} />
+
+      <span className="action-cue">
+        Read case study <ArrowRight aria-hidden="true" size={16} />
+      </span>
+    </Link>
   );
 }

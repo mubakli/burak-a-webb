@@ -1,79 +1,101 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/data/portfolio";
+import { Menu, X } from "lucide-react";
+
+const navItems = [
+  { name: "Work", href: "/projects" },
+  { name: "Experience", href: "/experience" },
+  { name: "About", href: "/about" },
+] as const;
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const isOpen = openPath === pathname;
 
-  const navLinks = [
-    { name: "About", href: "/about" },
-    { name: "Work", href: "/#selected-work" },
-    { name: "Learning", href: "/learning" },
-    { name: "Beyond", href: "/#off-screen" },
-    { name: "Experience", href: "/experience" },
-    { name: "Archive", href: "/projects" },
-  ];
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenPath(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   const isActive = (href: string) =>
-    pathname === href || (href.startsWith("/#selected-work") && pathname.startsWith("/work/"));
+    pathname === href || (href === "/projects" && pathname.startsWith("/work/"));
 
   return (
     <header className="site-header">
       <nav className="shell nav-shell" aria-label="Primary navigation">
-          <Link href="/" className="brand" aria-label="Burak Asarcikli, home">
-            <span>B/A</span>
-            <span className="brand-copy">Burak Asarcikli <small>Developer / Curious mind</small></span>
-          </Link>
+        <Link href="/" className="brand" aria-label="Burak Asarcikli, home">
+          <span className="brand-avatar" aria-hidden="true">
+            <Image
+              src="/Myphoto.webp"
+              alt=""
+              fill
+              sizes="34px"
+              priority
+            />
+          </span>
+          <span>Burak Asarcikli</span>
+        </Link>
 
-          <div className="desktop-nav">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={isActive(link.href) ? "active" : undefined}
-              >
-                {link.name}
-              </Link>
-            ))}
-            <Link className="nav-contact" href="/contact">
-              Let&apos;s talk <ArrowUpRight aria-hidden="true" size={14} />
+        <div className="desktop-nav">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.name}
             </Link>
-          </div>
-
-          <button
-            type="button"
-            className="menu-button"
-            onClick={() => setIsOpen((open) => !open)}
-            aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
-            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+          ))}
+          <Link
+            href="/contact"
+            className="nav-contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
           >
-            {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
+            Contact
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="menu-button"
+          onClick={() => setOpenPath((prev) => (prev === pathname ? null : pathname))}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+        >
+          {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+        </button>
       </nav>
 
       <div id="mobile-navigation" className="mobile-nav" data-open={isOpen}>
         <div className="shell mobile-nav-inner">
-          {navLinks.map((link) => (
+          {navItems.map((item) => (
             <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              onClick={() => setOpenPath(null)}
             >
-              {link.name}
+              {item.name}
             </Link>
           ))}
-          <Link href="/contact" onClick={() => setIsOpen(false)}>
-            Let&apos;s talk <ArrowUpRight aria-hidden="true" size={16} />
+          <Link
+            href="/contact"
+            className="mobile-nav-cta"
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            onClick={() => setOpenPath(null)}
+          >
+            Contact
           </Link>
-          <a href={siteConfig.cv.english} download>
-            Download CV <Download aria-hidden="true" size={16} />
-          </a>
         </div>
       </div>
     </header>
