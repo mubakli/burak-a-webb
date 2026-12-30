@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Send } from "lucide-react";
 
 type FormStatus =
   | { state: "idle"; message: "" }
@@ -80,7 +79,6 @@ export default function ContactForm() {
           disabled={status.state === "submitting"}
         >
           {status.state === "submitting" ? "Sending..." : "Send message"}
-          <Send aria-hidden="true" size={16} />
         </button>
       </div>
       <p className="form-status" data-state={status.state} aria-live="polite">

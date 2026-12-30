@@ -1,0 +1,109 @@
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+.more-button { margin-top: 40px; }
+.work-card { display: block; }
+.work-card-text { display: block; margin-top: 16px; }
+/* Dark tube edge, then a picture that dims towards its corners. */
+.project-screen { position: relative; display: block; padding: 3.2%; border-radius: 14px; background: #0B1613; }
+.project-screen .screen-picture { overflow: hidden; border-radius: 6px; }
+/* Four screens moving at once would be restless, so a list waits for the pointer.
+   Hidden lazy images are not downloaded either. */
+@media (hover: hover) { .work-card:not(:hover, :focus-visible) .screen-picture > span { display: none; } }
+.project-screen::after { content: ""; position: absolute; inset: 3%; border-radius: 6px; background: radial-gradient(110% 110% at 45% 42%, transparent 55%, rgb(11 31 27 / 0.32)); }
+.work-card h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+.work-card-hook, .work-card-org { display: block; margin-top: 6px; font-size: 17px; line-height: 1.45; }
+.work-card-org { color: var(--ink-2); font-size: 16px; }
+.work-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* One project too many for the rows: the first takes a row of its own. */
+@media (min-width: 761px) {
+  .work-grid[data-lead="true"] > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 48px; }
+  .work-grid[data-lead="true"] > :first-child h3 { font-size: 32px; }
+  .work-grid[data-lead="true"] > :first-child .work-card-hook { font-size: 20px; }
+}
+
+/* Every project in one window. */
+.directory { border: 4px solid var(--ink); background: var(--screen); color: var(--ink); box-shadow: 0 0 0 4px #0B1613; }
+.directory ul { margin: 0; padding: 8px 0; list-style: none; }
+.directory a { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 2px 18px; font-family: var(--font-pixel); font-size: 25px; line-height: 1; }
+.directory a::before { content: ""; width: 14px; height: 17px; border: 2px solid currentColor; border-top-width: 5px; }
+.directory a:hover, .directory a:focus-visible { background: var(--ink); color: var(--screen); }
+
+/* The project page starts in front of the computer itself. */
+.program { --dot: #A9BAB2; padding: clamp(8px, 1vw, 14px); background: #0B1613; color: var(--ink); }
+.program-glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.8vw, 26px);
+  background: repeating-conic-gradient(var(--dot) 0 25%, #C3D0C9 0 50%) 0 0 / 8px 8px;
+}
+.program-glass::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: repeating-linear-gradient(rgb(11 31 27 / 0.05) 0 1px, transparent 1px 4px), radial-gradient(120% 130% at 45% 40%, transparent 55%, rgb(11 31 27 / 0.34)); }
+.program-menu { display: flex; justify-content: space-between; gap: 16px; padding-inline: clamp(14px, 2vw, 28px); border-bottom: 4px solid var(--ink); background: var(--screen); font-family: var(--font-pixel); font-size: 24px; }
+.program-menu a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; }
+.program-menu a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.program-desk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; width: min(100% - 40px, 1160px); margin-inline: auto; padding-block: clamp(32px, 5vw, 72px); }
+.program-window { position: relative; z-index: 1; border: 4px solid var(--ink); background: var(--screen); box-shadow: 4px 4px 0 var(--ink); }
+.program-title { display: flex; justify-content: center; margin: 0; padding: 4px; border-bottom: 4px solid var(--ink); background: repeating-linear-gradient(var(--ink) 0 3px, transparent 3px 8px) 0 6px / 100% 32px no-repeat content-box; font-family: var(--font-pixel); font-size: 24px; line-height: 36px; }
+.program-title span { padding-inline: 14px; background: var(--screen); }
+.program-text { padding: clamp(22px, 3vw, 40px); }
+.program h1 { margin: 0; font-family: var(--font-pixel); font-size: clamp(46px, 5.6vw, 80px); font-weight: 400; line-height: 0.88; text-wrap: balance; }
+.program-text p { margin: 20px 0 0; max-width: 44ch; font-size: 19px; line-height: 1.5; }
+.program-text .program-result { font-weight: 600; }
+.program-button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 24px; padding: 4px 20px; border: 4px solid var(--ink); font-family: var(--font-pixel); font-size: 25px; line-height: 1; }
+.program-button:hover { background: var(--ink); color: var(--screen); }
+.program-art { width: calc(100% + 36px); height: auto; margin-left: -36px; transform: translateY(28px); }
+.program + .page-flow { padding-top: clamp(40px, 5vw, 72px); }
+
+.case-facts { margin: 0; }
+.case-facts > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 8px 32px; padding-block: 24px; border-bottom: 1px solid var(--line-strong); }
+.case-facts dt { font-size: 18px; font-weight: 600; }
+.case-facts dd { margin: 0; max-width: 62ch; font-size: 18px; line-height: 1.55; }
+
+.case-text { border-bottom: 1px solid var(--line-strong); }
+.case-text summary { min-height: 72px; display: flex; align-items: center; justify-content: space-between; color: var(--sapphire); font-size: 18px; font-weight: 600; cursor: pointer; list-style: none; }
+.case-text summary::-webkit-details-marker { display: none; }
+.case-text summary::after { content: "+"; font-size: 28px; font-weight: 400; line-height: 1; }
+.case-text[open] summary::after { content: "\2212"; }
+.case-text > div { display: grid; gap: 28px; max-width: 66ch; padding: 8px 0 40px; }
+.case-text h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+.case-text p { margin: 0; font-size: 17px; line-height: 1.65; }
+
+.case-facts .bullet-list { margin: 0; color: inherit; font-size: inherit; }
+.case-facts .tag-list { gap: 6px 20px; }
+.case-facts .tag-list li { padding: 0; background: none; font-size: inherit; font-weight: 400; }
+.case-story { display: grid; gap: 14px; }
+.case-story p { margin: 0; }
+
+/* Real screenshots, in windows of the same computer. */
+.shots { padding-block: clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--line-strong); }
+.shots:first-child { padding-top: 0; }
+.shots h2 { margin: 0 0 32px; font-size: clamp(26px, 3vw, 36px); font-weight: 650; line-height: 1.14; letter-spacing: -0.03em; }
+.shots h3 { margin: 56px 0 24px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.shots figure { margin: 0; }
+.shots-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 32px; }
+.shots-grid[data-odd="true"] > :first-child { grid-column: 1 / -1; }
+.shot { border: 4px solid var(--ink); background: var(--screen); box-shadow: 4px 4px 0 var(--ink); }
+.shot img { display: block; width: 100%; height: auto; }
+.shots-phones { display: grid; grid-template-columns: repeat(3, minmax(0, 240px)); gap: 40px; }
+.shots-phones img { display: block; width: 100%; height: auto; }
+.shots-phones figcaption { margin-top: 12px; text-align: center; color: var(--ink-2); }
+
+@media (max-width: 760px) {
+  .program-menu { font-size: 21px; }
+  .program-menu a:last-child span { font-size: 0; }
+  .program-menu a:last-child span::before { content: "Next"; font-size: 21px; }
+  .program-desk { grid-template-columns: minmax(0, 1fr); width: calc(100% - 28px); padding-block: 20px 28px; }
+  .program-title { overflow: hidden; font-size: 20px; }
+  .program-title span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .program-text p { font-size: 18px; margin-top: 14px; }
+  .program-art { width: 74%; margin: -14px 0 0 auto; transform: none; z-index: 2; }
+  .case-facts > div, .shots-grid { grid-template-columns: minmax(0, 1fr); }
+  .shots-phones { gap: 12px; }
+  /* A phone shows the list as rows, so all of it fits in a few swipes. */
+  .work-grid { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line-strong); }
+  .work-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line-strong); }
+  .work-card-text { margin-top: 0; }
+  .work-card h3 { font-size: 19px; }
+  .work-card-hook { margin-top: 4px; font-size: 16px; line-height: 1.35; }
+  .work-card-org { display: none; }
+  .project-screen { border-radius: 8px; }
+  .directory a { min-height: 44px; }
+}

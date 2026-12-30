@@ -1,0 +1,103 @@
+/* Written by scripts/render-screens.mjs. Frames sit under one another; each key moves one into view. */
+@keyframes moves-virtual-trade {
+  0.00% { transform: translateY(0.0000%); }
+  57.14% { transform: translateY(-25.0000%); }
+  66.67% { transform: translateY(-50.0000%); }
+  76.19% { transform: translateY(-75.0000%); }
+  85.71% { transform: translateY(0.0000%); }
+}
+@keyframes moves-splitable {
+  0.00% { transform: translateY(0.0000%); }
+  47.83% { transform: translateY(-60.0000%); }
+  56.52% { transform: translateY(-80.0000%); }
+  73.91% { transform: translateY(-20.0000%); }
+  82.61% { transform: translateY(-40.0000%); }
+  91.30% { transform: translateY(0.0000%); }
+}
+@keyframes moves-hotel-survey {
+  0.00% { transform: translateY(0.0000%); }
+  50.00% { transform: translateY(-25.0000%); }
+  62.50% { transform: translateY(-50.0000%); }
+  75.00% { transform: translateY(-75.0000%); }
+  87.50% { transform: translateY(0.0000%); }
+}
+@keyframes moves-medeniyetekno {
+  0.00% { transform: translateY(0.0000%); }
+  73.53% { transform: translateY(-50.0000%); }
+  76.47% { transform: translateY(0.0000%); }
+  79.41% { transform: translateY(-50.0000%); }
+  85.29% { transform: translateY(0.0000%); }
+}
+@keyframes moves-scheduling-platform {
+  0.00% { transform: translateY(0.0000%); }
+  58.33% { transform: translateY(-33.3333%); }
+  70.83% { transform: translateY(-66.6667%); }
+  75.00% { transform: translateY(0.0000%); }
+  79.17% { transform: translateY(-66.6667%); }
+  83.33% { transform: translateY(0.0000%); }
+}
+@keyframes moves-phishing-email-detection {
+  0.00% { transform: translateY(0.0000%); }
+  52.63% { transform: translateY(-25.0000%); }
+  55.26% { transform: translateY(-50.0000%); }
+  57.89% { transform: translateY(-75.0000%); }
+  68.42% { transform: translateY(-50.0000%); }
+  71.05% { transform: translateY(-25.0000%); }
+  73.68% { transform: translateY(0.0000%); }
+  76.32% { transform: translateY(-25.0000%); }
+  78.95% { transform: translateY(-50.0000%); }
+  86.84% { transform: translateY(-25.0000%); }
+  89.47% { transform: translateY(0.0000%); }
+}
+@keyframes moves-risk-adaptive-agent-security {
+  0.00% { transform: translateY(0.0000%); }
+  55.56% { transform: translateY(-16.6667%); }
+  61.11% { transform: translateY(-33.3333%); }
+  66.67% { transform: translateY(-50.0000%); }
+  72.22% { transform: translateY(-66.6667%); }
+  80.56% { transform: translateY(0.0000%); }
+  83.33% { transform: translateY(-83.3333%); }
+  86.11% { transform: translateY(0.0000%); }
+  88.89% { transform: translateY(-83.3333%); }
+  91.67% { transform: translateY(0.0000%); }
+}
+@keyframes moves-enterprise-analytics-dashboard {
+  0.00% { transform: translateY(0.0000%); }
+  72.94% { transform: translateY(-9.0909%); }
+  77.65% { transform: translateY(-18.1818%); }
+  78.82% { transform: translateY(-27.2727%); }
+  80.00% { transform: translateY(-36.3636%); }
+  81.18% { transform: translateY(-45.4545%); }
+  82.35% { transform: translateY(-54.5455%); }
+  83.53% { transform: translateY(-63.6364%); }
+  84.71% { transform: translateY(-72.7273%); }
+  85.88% { transform: translateY(-81.8182%); }
+  87.06% { transform: translateY(-90.9091%); }
+  88.24% { transform: translateY(0.0000%); }
+}
+@keyframes moves-osym-data-pipeline {
+  0.00% { transform: translateY(0.0000%); }
+  56.00% { transform: translateY(-14.2857%); }
+  60.00% { transform: translateY(-28.5714%); }
+  64.00% { transform: translateY(-42.8571%); }
+  68.00% { transform: translateY(-57.1429%); }
+  76.00% { transform: translateY(-71.4286%); }
+  80.00% { transform: translateY(-85.7143%); }
+  84.00% { transform: translateY(0.0000%); }
+}
+@keyframes moves-bilingual-site-sync {
+  0.00% { transform: translateY(0.0000%); }
+  30.00% { transform: translateY(-20.0000%); }
+  35.00% { transform: translateY(0.0000%); }
+  40.00% { transform: translateY(-20.0000%); }
+  45.00% { transform: translateY(0.0000%); }
+  50.00% { transform: translateY(-20.0000%); }
+  55.00% { transform: translateY(-40.0000%); }
+  60.00% { transform: translateY(-60.0000%); }
+  65.00% { transform: translateY(-40.0000%); }
+  70.00% { transform: translateY(-80.0000%); }
+  75.00% { transform: translateY(-20.0000%); }
+  80.00% { transform: translateY(0.0000%); }
+  85.00% { transform: translateY(-20.0000%); }
+  90.00% { transform: translateY(0.0000%); }
+}

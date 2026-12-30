@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "@/components/home/museum/screens.css";
 import SiteFrame from "@/components/common/SiteFrame";
 import { siteConfig } from "@/data/portfolio";
 

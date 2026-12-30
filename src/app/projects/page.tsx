@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/common/PageHeader";
 import SectionHeading from "@/components/common/SectionHeading";
-import CaseStudiesBento from "@/components/portfolio/CaseStudiesBento";
 import ContactPanel from "@/components/portfolio/ContactPanel";
-import OtherProjectsList from "@/components/portfolio/OtherProjectsList";
-import ProductsShowcase from "@/components/portfolio/ProductsShowcase";
-import { otherProjects } from "@/data/portfolio";
+import ProjectCard from "@/components/portfolio/ProjectCard";
+import ProjectDirectory from "@/components/portfolio/ProjectDirectory";
+import { projectGroups } from "@/data/projectIndex";
+import "../work.css";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -15,47 +16,28 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="page-flow shell">
-      <header className="page-hero">
-        <h1 className="page-h1">Work</h1>
-        <p className="lead-copy">
-          Production engineering write-ups, shipped web and mobile applications,
-          and ongoing product and research work.
-        </p>
-      </header>
+    <>
+      <PageHeader
+        title="Work"
+        lead="Tools and dashboards from my jobs, apps and sites of my own, and what I am building and studying now. Each one opens with a drawing."
+        aside={<ProjectDirectory />}
+      />
+      <div className="page-flow shell">
+        {projectGroups.map(({ id, title, projects }, index) => (
+          <section key={id} id={id} className={index ? "section-block" : undefined} aria-labelledby={`${id}-heading`}>
+            <SectionHeading id={`${id}-heading`} title={title} />
+            <div className="work-grid" data-lead={projects.length % 3 === 1}>
+              {projects.map((project) => (
+                <ProjectCard key={project.slug} project={project} />
+              ))}
+            </div>
+          </section>
+        ))}
 
-      <section aria-label="Case studies">
-        <SectionHeading
-          title="Case studies"
-          description="Technical problems, constraints, and outcomes from production systems and graduation research."
-        />
-        <CaseStudiesBento />
-      </section>
-
-      <section className="section-block" aria-label="Products">
-        <SectionHeading
-          title="Products I've built"
-          description="Web and mobile apps, solo and with teammates. Open one to look around."
-        />
-        <ProductsShowcase />
-      </section>
-
-      <section
-        className="section-block"
-        id="building-and-studying"
-        aria-labelledby="building-studying-heading"
-      >
-        <SectionHeading
-          id="building-studying-heading"
-          title="Building & research"
-          description="Systems currently in development and university machine learning work."
-        />
-        <OtherProjectsList items={otherProjects} />
-      </section>
-
-      <div className="section-block">
-        <ContactPanel />
+        <div className="section-block">
+          <ContactPanel />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

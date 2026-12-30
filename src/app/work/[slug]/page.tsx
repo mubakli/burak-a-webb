@@ -1,163 +1,150 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading";
 import Tags from "@/components/common/Tags";
-import CaseVisual, { hasCaseVisual } from "@/components/portfolio/CaseVisual";
-import { caseStudies } from "@/data/portfolio";
+import ProgramHeader from "@/components/portfolio/ProgramHeader";
+import ProjectCard from "@/components/portfolio/ProjectCard";
+import ProjectShots from "@/components/portfolio/ProjectShots";
+import ProjectDiagrams from "@/components/portfolio/diagrams";
+import { moreProjects, type MoreProject } from "@/data/moreProjects";
+import { caseStudies, type CaseStudy } from "@/data/portfolio";
+import { furtherProjects, projectIndex } from "@/data/projectIndex";
+import "../../work.css";
 
-type CaseStudyPageProps = {
+type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-function splitFirstSentence(text: string): [string, string] {
-  const match = text.match(/^(.+?[.!?])\s+([\s\S]+)$/);
-  return match ? [match[1], match[2]] : [text, ""];
-}
-
 export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }));
+  return [...caseStudies, ...moreProjects].map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: CaseStudyPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const caseStudy = caseStudies.find((item) => item.slug === slug);
+  const project = [...caseStudies, ...moreProjects].find((item) => item.slug === slug);
 
-  if (!caseStudy) return {};
+  if (!project) return {};
 
   return {
-    title: caseStudy.title,
-    description: caseStudy.summary,
-    alternates: { canonical: `/work/${caseStudy.slug}` },
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
-      title: caseStudy.title,
-      description: caseStudy.summary,
+      title: project.title,
+      description: project.summary,
       type: "article",
     },
   };
 }
 
-export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
+function CaseStudyText({ caseStudy }: { caseStudy: CaseStudy }) {
+  return (
+    <details className="case-text">
+      <summary>Read the full story</summary>
+      <div>
+        {caseStudy.sections.map((section) => (
+          <section key={section.title}>
+            <h3>{section.title}</h3>
+            <p>{section.body}</p>
+            {section.points && (
+              <ul className="bullet-list">
+                {section.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+        <p>
+          No private source code, screenshots, or proprietary implementation
+          details are included.
+        </p>
+      </div>
+    </details>
+  );
+}
+
+function MoreProjectFacts({ project }: { project: MoreProject }) {
+  return (
+    <>
+      <div>
+        <dt>The idea</dt>
+        <dd className="case-story">
+          {project.story.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </dd>
+      </div>
+      <div>
+        <dt>What is in it</dt>
+        <dd>
+          <ul className="bullet-list">
+            {project.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    </>
+  );
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const caseStudy = caseStudies.find((item) => item.slug === slug);
+  const project = moreProjects.find((item) => item.slug === slug);
+  const study = caseStudy ?? project;
 
-  if (!caseStudy) notFound();
+  if (!study) notFound();
 
-  const otherCases = caseStudies.filter((item) => item.slug !== caseStudy.slug);
-  const showVisual = hasCaseVisual(caseStudy.slug);
+  const myPart = project?.myPart ?? caseStudy?.sections.find(({ title }) => title.startsWith("My "))?.body;
 
   return (
-    <article className="page-flow shell">
-      <div style={{ marginBottom: 16 }}>
-        <Link className="inline-action-link" href="/projects">
-          <ArrowLeft aria-hidden="true" size={16} /> Back to work
-        </Link>
-      </div>
+    <article>
+      <ProgramHeader study={study} links={project?.links} />
 
-      <header className="page-hero">
-        <p className="muted-meta">
-          {caseStudy.organization} · {caseStudy.type}
-        </p>
-        <h1 className="page-h1">{caseStudy.title}</h1>
-        <p className="case-detail-hook">{caseStudy.hook}</p>
-        <p className="lead-copy">{caseStudy.summary}</p>
-      </header>
+      <div className="page-flow shell">
+        <ProjectDiagrams slug={study.slug} />
+        {project && <ProjectShots shots={project.shots} phones={project.phones} />}
 
-      {showVisual && (
-        <div className="card case-visual-stage" style={{ marginBottom: 24, padding: 20 }}>
-          <CaseVisual slug={caseStudy.slug} large />
-        </div>
-      )}
-
-      <div className="case-detail-layout">
-        <div className="card case-detail-sections">
-          {caseStudy.sections.map((section, index) => {
-            const [firstSentence, remainder] =
-              index === 0 ? splitFirstSentence(section.body) : ["", section.body];
-
-            return (
-              <section className="case-detail-section" key={section.title}>
-                <h2>{section.title}</h2>
-                {index === 0 && remainder ? (
-                  <p>
-                    <span className="case-lead-sentence">{firstSentence}</span>{" "}
-                    {remainder}
-                  </p>
-                ) : (
-                  <p>{section.body}</p>
-                )}
-                {section.points && (
-                  <ul className="bullet-list">
-                    {section.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            );
-          })}
-        </div>
-
-        <aside className="card case-detail-aside">
-          <div>
-            <p className="fact-label">Outcome</p>
-            <p className="body-copy" style={{ marginTop: 6 }}>
-              {caseStudy.result}
-            </p>
-          </div>
-
-          <div>
-            <p className="fact-label" style={{ marginBottom: 10 }}>
-              Technologies
-            </p>
-            <Tags items={caseStudy.technologies} />
-          </div>
-
-          {caseStudy.repository && (
-            <a
-              className="button-secondary"
-              href={caseStudy.repository}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github aria-hidden="true" size={16} /> View repository
-              <ArrowUpRight aria-hidden="true" size={15} />
-            </a>
+        <dl className="case-facts">
+          {project && <MoreProjectFacts project={project} />}
+          {myPart && (
+            <div>
+              <dt>My part</dt>
+              <dd>{myPart}</dd>
+            </div>
           )}
+          <div>
+            <dt>Built with</dt>
+            <dd>
+              <Tags items={study.technologies} />
+            </dd>
+          </div>
+        </dl>
 
-          <p className="muted-meta">
-            No private source code, screenshots, or proprietary implementation
-            details are included.
-          </p>
-        </aside>
+        {caseStudy?.repository && (
+          <a className="text-link" href={caseStudy.repository} target="_blank" rel="noreferrer">
+            View repository <ArrowUpRight aria-hidden="true" size={18} />
+          </a>
+        )}
+
+        {caseStudy && <CaseStudyText caseStudy={caseStudy} />}
+
+        <nav className="section-block" aria-label="See more projects">
+          <SectionHeading title="See more projects" />
+          <div className="work-grid">
+            {furtherProjects(study.slug, 6).map((item) => (
+              <ProjectCard key={item.slug} project={item} />
+            ))}
+          </div>
+          <Link href="/projects" transitionTypes={["nav-back"]} className="button-primary more-button">
+            See all {projectIndex.length} projects <ArrowRight aria-hidden="true" size={18} />
+          </Link>
+        </nav>
       </div>
-
-      <nav className="section-block" aria-label="More case studies">
-        <SectionHeading title="More case studies" />
-        <div className="case-next-grid">
-          {otherCases.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/work/${item.slug}`}
-              className="card card-interactive case-card"
-            >
-              <div>
-                <p className="case-card-org">
-                  {item.organization} · {item.type}
-                </p>
-                <h3>{item.title}</h3>
-                <p className="card-hook">{item.hook}</p>
-              </div>
-              <span className="action-cue">
-                Read case study <ArrowRight aria-hidden="true" size={16} />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </nav>
     </article>
   );
 }
