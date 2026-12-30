@@ -38,7 +38,7 @@ export default function Navbar() {
               src="/Myphoto.webp"
               alt=""
               fill
-              sizes="34px"
+              sizes="170px"
               priority
             />
           </span>

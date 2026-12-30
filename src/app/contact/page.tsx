@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import PageHeader from "@/components/common/PageHeader";
 import ContactForm from "@/components/contact/ContactForm";
 import { siteConfig } from "@/data/portfolio";
+import "../inner-pages.css";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,86 +12,53 @@ export const metadata: Metadata = {
 };
 
 const contactLinks = [
-  {
-    label: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-    icon: Mail,
-    external: false,
-  },
-  {
-    label: "LinkedIn",
-    value: "linkedin.com/in/burak-asarcikli",
-    href: siteConfig.linkedin,
-    icon: Linkedin,
-    external: true,
-  },
-  {
-    label: "GitHub",
-    value: "github.com/mubakli",
-    href: siteConfig.github,
-    icon: Github,
-    external: true,
-  },
-] as const;
+  { label: "LinkedIn", href: siteConfig.linkedin },
+  { label: "GitHub", href: siteConfig.github },
+];
 
 export default function ContactPage() {
   return (
-    <div className="page-flow shell">
-      <header className="page-hero">
-        <h1 className="page-h1">Contact</h1>
-        <p className="lead-copy">
-          I am open to full-stack engineering roles and conversations with teams
-          building production web applications.
-        </p>
-        <p className="muted-meta">
-          {siteConfig.availability} · {siteConfig.workModes}
-        </p>
-      </header>
+    <>
+      <PageHeader
+        title="Contact"
+        lead="I am open to full-stack engineering roles and conversations with teams building production web applications."
+      />
 
-      <div className="contact-layout">
-        <section className="card" aria-label="Direct contact links">
-          <div className="contact-links-list">
-            {contactLinks.map(({ label, value, href, icon: Icon, external }) => (
-              <a
-                key={label}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noreferrer" : undefined}
-                className="contact-link-card"
-              >
-                <span className="contact-link-left">
-                  <span className="contact-link-icon" aria-hidden="true">
-                    <Icon size={18} />
-                  </span>
-                  <span>
-                    <span className="contact-link-label">{label}</span>
-                    <span className="contact-link-value">{value}</span>
-                  </span>
-                </span>
-                <ArrowUpRight aria-hidden="true" size={18} />
-              </a>
-            ))}
-
-            <a href={siteConfig.cv.english} download className="contact-link-card">
-              <span className="contact-link-left">
-                <span className="contact-link-icon" aria-hidden="true">
-                  <Download size={18} />
-                </span>
-                <span>
-                  <span className="contact-link-label">Curriculum vitae</span>
-                  <span className="contact-link-value">Download English CV (PDF)</span>
-                </span>
-              </span>
-              <ArrowUpRight aria-hidden="true" size={18} />
+      <div className="page-flow shell">
+        <div className="inner-contact inner-section">
+          <section aria-labelledby="direct-contact">
+            <h2 id="direct-contact">Email</h2>
+            <a className="inner-email" href={`mailto:${siteConfig.email}`}>
+              {siteConfig.email}
             </a>
-          </div>
-        </section>
+            <p className="inner-availability">
+              {siteConfig.availability} · {siteConfig.workModes}
+            </p>
 
-        <section className="card" aria-label="Send a message">
-          <ContactForm />
-        </section>
+            <ul className="inner-contact-links" role="list">
+              {contactLinks.map(({ label, href }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noreferrer">
+                    <strong>{label}</strong>
+                    <span>{href.replace(/^https:\/\/(www\.)?/, "")}</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={siteConfig.cv.english} download>
+                  <strong>CV</strong>
+                  <span>Download English CV (PDF)</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="send-message">
+            <h2 id="send-message">Send a message</h2>
+            <ContactForm />
+          </section>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

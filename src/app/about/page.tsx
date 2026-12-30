@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import PageHeader from "@/components/common/PageHeader";
 import SectionHeading from "@/components/common/SectionHeading";
 import ContactPanel from "@/components/portfolio/ContactPanel";
+import ProfileRows from "@/components/portfolio/profile/ProfileRows";
 import { education, siteConfig } from "@/data/portfolio";
+import "../inner-pages.css";
 
 export const metadata: Metadata = {
   title: "About",
@@ -13,148 +15,161 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+const current = [
+  {
+    title: "Internship",
+    detail: "At Fabrikod, on a document platform for staff at a public institution. Reporting and permissions are my main areas.",
+    href: "/work/enterprise-analytics-dashboard",
+  },
+  {
+    title: "Graduation project",
+    detail: "A security gateway for AI agents that pay invoices. I lead backend and integration in a team of three.",
+    href: "/work/risk-adaptive-agent-security",
+  },
+  {
+    title: "Scheduling product",
+    detail: "My own product, with a partner. The database itself rules out double bookings.",
+    href: "/work/scheduling-platform",
+  },
+  {
+    title: "Final year",
+    detail: "I expect to finish my Computer Engineering degree in 2027.",
+  },
+];
+
+const club = [
+  {
+    title: "University technology club",
+    detail: "I helped organize industry events and built the club’s website.",
+    href: "/work/medeniyetekno",
+  },
+];
+
 const principles = [
   {
     title: "Follow the full path",
-    copy: "A UI defect can begin in a query, business rule, or deployment setting. I trace the behavior through the system before deciding where the fix belongs.",
+    copy: "A defect on the screen can begin in a query, a business rule, or a deployment setting.",
+    example: "When updates left some devices with a blank screen, I worked with the team to trace it back to CDN caching.",
   },
   {
     title: "Respect what exists",
-    copy: "Real software already has constraints, conventions, and users. Understanding those relationships comes before introducing a new pattern.",
+    copy: "I learn the constraints, conventions, and users of existing software before introducing a new pattern.",
+    example: "I built Fabrikod’s dashboard within the platform’s existing authorization model.",
   },
   {
     title: "Make claims inspectable",
-    copy: "I would rather explain one real contribution, its constraints, and its outcome than hide behind a broad label.",
+    copy: "A result should show how sure it is and where it came from.",
+    example: "In the annual placement data import, I made uncertain matches visible so a person could review them.",
   },
   {
     title: "Stay a beginner",
-    copy: "Breadth gives me context, not mastery. I try to keep the curiosity of a beginner while developing better engineering judgment through practice.",
+    copy: "Working across the stack means often starting something for the first time.",
+    example: "I learned the deployment pattern on the first move to Docker. The rest went faster.",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="page-flow shell">
-      <section className="bento-grid" aria-labelledby="about-title">
-        <div className="card hero-copy-card span-8">
-          <div>
-            <h1 id="about-title" className="page-h1">
-              I like knowing how things fit together.
-            </h1>
-            <p className="lead-copy">
-              I&apos;m Burak, a full-stack developer and Computer Engineering
-              student in Istanbul. I am most at home somewhere between a useful
-              question and a working answer.
-            </p>
-            <p className="body-copy" style={{ marginTop: 14 }}>
-              Software is where that curiosity becomes practical. It lets me
-              move between the visible and invisible parts of a system, learn
-              why each decision exists, and leave the whole thing a little more
-              understandable.
-            </p>
-          </div>
-          <div className="button-row">
-            <Link className="button-primary" href="/experience">
-              See my experience <ArrowRight aria-hidden="true" size={16} />
-            </Link>
-            <Link className="button-secondary" href="/projects">
-              Browse work
-            </Link>
-          </div>
-        </div>
+    <>
+      <PageHeader
+        title="I like knowing how things fit together."
+        lead="I’m Burak, a full-stack developer and Computer Engineering student. I have been building production web applications since May 2025, next to my degree, from the database to the screen."
+        aside={
+          <Image
+            className="about-band-photo"
+            src="/cycling-me.jpg"
+            alt="Burak in cycling gear among stone ruins"
+            width={1024}
+            height={1023}
+            sizes="(max-width: 760px) calc(100vw - 40px), 460px"
+          />
+        }
+      >
+        <Link className="button-light" href="/experience">See my experience</Link>
+        <Link className="inner-band-link" href="/projects">Browse work</Link>
+      </PageHeader>
 
-        <figure className="card photo-story-card span-4" style={{ margin: 0 }}>
-          <div
-            className="hero-portrait-card"
-            style={{ flex: 1, border: 0, borderRadius: 0, boxShadow: "none" }}
-          >
+      <div className="page-flow shell">
+        <section className="inner-section" aria-label="Quick facts">
+          <dl className="about-facts">
+            <div>
+              <dt>Based in</dt>
+              <dd>{siteConfig.location}</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>Turkish (native) · English (B2)</dd>
+            </div>
+            <div>
+              <dt>Studying</dt>
+              <dd>
+                {education.degree}
+                <span>{education.school}, {education.period} · GPA {education.gpa}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Availability</dt>
+              <dd>{siteConfig.availability}<span>{siteConfig.workModes}</span></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className="section-block" aria-labelledby="right-now">
+          <SectionHeading id="right-now" title="Right now" />
+          <ProfileRows rows={current} />
+        </section>
+
+        <section className="section-block" aria-labelledby="how-i-work">
+          <SectionHeading
+            id="how-i-work"
+            title="How I work"
+          />
+          <ul className="about-principles">
+            {principles.map(({ title, copy, example }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <div>
+                  <p>{copy}</p>
+                  <p>{example}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="section-block" aria-labelledby="university">
+          <SectionHeading id="university" title="At university" />
+          <ProfileRows rows={club} />
+        </section>
+
+        <section className="section-block" aria-labelledby="outside-work">
+          <SectionHeading id="outside-work" title="Outside work" />
+          <div className="about-outside">
             <Image
-              src="/Myphoto.webp"
-              alt="Burak smiling beside a collection of vintage computers"
-              fill
-              priority
-              sizes="(max-width: 960px) 100vw, 380px"
+              className="about-road-photo"
+              src="/cycling-road.jpg"
+              alt="Two bicycles resting on a forest road"
+              width={1024}
+              height={460}
+              sizes="(max-width: 760px) 100vw, 750px"
             />
-          </div>
-          <figcaption className="about-caption">
-            Naturally, I found the old computers.
-          </figcaption>
-        </figure>
-      </section>
-
-      <section className="bento-grid fact-row" aria-label="Quick facts">
-        <article className="card fact-card span-4">
-          <p className="fact-label">Based in</p>
-          <p className="fact-value">{siteConfig.location}</p>
-        </article>
-        <article className="card fact-card span-4">
-          <p className="fact-label">Languages</p>
-          <p className="fact-value">Turkish &amp; English</p>
-        </article>
-        <article className="card fact-card span-4">
-          <p className="fact-label">Studying</p>
-          <div>
-            <p className="fact-value">{education.degree}</p>
-            <p className="fact-sub">
-              {education.school}, {education.period} · GPA {education.gpa}
-            </p>
-          </div>
-        </article>
-      </section>
-
-      <section className="section-block" aria-label="How I work">
-        <SectionHeading
-          title="How I work"
-          description="Habits shaped by following production problems across frontend, backend, and data boundaries."
-        />
-        <div className="principles-grid">
-          {principles.map((principle) => (
-            <article className="card principle-card" key={principle.title}>
-              <h3>{principle.title}</h3>
-              <p className="body-copy">{principle.copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-block" aria-label="Outside work">
-        <SectionHeading
-          title="Outside work"
-          description="Different ways of paying attention away from the keyboard."
-        />
-        <div className="bento-grid">
-          <article className="card photo-story-card span-7">
-            <div className="photo-story-media photo-story-wide">
-              <Image
-                src="/cycling-road.jpg"
-                alt="Two bicycles resting on a forest road"
-                fill
-                sizes="(max-width: 960px) 100vw, 660px"
-              />
+            <div className="about-interests">
+              <div>
+                <h3>On the road</h3>
+                <p>I cycle for distance, quiet, and the view that only arrives after the climb.</p>
+              </div>
+              <div>
+                <h3>Fragrance</h3>
+                <p>Fragrance keeps me curious about memory, composition, and the character created by details that are easy to overlook.</p>
+              </div>
             </div>
-            <div className="photo-story-body">
-              <h3>On the road</h3>
-              <p className="body-copy">
-                I cycle for distance, quiet, and the view that only arrives
-                after the climb. It is equal parts movement and reset.
-              </p>
-            </div>
-          </article>
+          </div>
+        </section>
 
-          <article className="card text-story-card span-5">
-            <p className="fact-label">Fragrance</p>
-            <h3>In the details</h3>
-            <p className="body-copy">
-              Fragrance keeps me curious about memory, composition, and the
-              character created by details that are easy to overlook.
-            </p>
-          </article>
+        <div className="section-block">
+          <ContactPanel heading="What are you working on?" />
         </div>
-      </section>
-
-      <div className="section-block">
-        <ContactPanel heading="What are you working on?" />
       </div>
-    </div>
+    </>
   );
 }
