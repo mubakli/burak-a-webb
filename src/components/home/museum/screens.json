@@ -1,0 +1,150 @@
+{
+  "risk-adaptive-agent-security": {
+    "patch": {
+      "x": 724,
+      "y": 743,
+      "width": 163,
+      "height": 133
+    },
+    "area": {
+      "x": 778.75,
+      "y": 805.75,
+      "width": 61,
+      "height": 16
+    },
+    "window": {
+      "width": 816,
+      "height": 456
+    },
+    "steps": {
+      "width": 528,
+      "height": 624
+    },
+    "onScreen": {
+      "left": "29.688%",
+      "top": "50.000%",
+      "width": "51.563%",
+      "height": "13.542%"
+    },
+    "onWindow": {
+      "left": "15.686%",
+      "top": "28.070%",
+      "width": "64.706%",
+      "height": "22.807%"
+    },
+    "frames": 6,
+    "seconds": 10.8,
+    "rest": 6
+  },
+  "enterprise-analytics-dashboard": {
+    "patch": {
+      "x": 882,
+      "y": 894,
+      "width": 229,
+      "height": 186
+    },
+    "area": {
+      "x": 937.75,
+      "y": 980.5,
+      "width": 117.5,
+      "height": 60.5
+    },
+    "window": {
+      "width": 928,
+      "height": 624
+    },
+    "steps": {
+      "width": 640,
+      "height": 4312
+    },
+    "onScreen": {
+      "left": "21.875%",
+      "top": "35.417%",
+      "width": "62.500%",
+      "height": "51.042%"
+    },
+    "onWindow": {
+      "left": "18.966%",
+      "top": "25.641%",
+      "width": "68.966%",
+      "height": "62.821%"
+    },
+    "frames": 11,
+    "seconds": 11.05,
+    "rest": 8.06
+  },
+  "osym-data-pipeline": {
+    "patch": {
+      "x": 355,
+      "y": 500,
+      "width": 173,
+      "height": 148
+    },
+    "area": {
+      "x": 377.75,
+      "y": 555.75,
+      "width": 122,
+      "height": 66.75
+    },
+    "window": {
+      "width": 944,
+      "height": 624
+    },
+    "steps": {
+      "width": 920,
+      "height": 2912
+    },
+    "onScreen": {
+      "left": "4.688%",
+      "top": "37.500%",
+      "width": "89.844%",
+      "height": "54.167%"
+    },
+    "onWindow": {
+      "left": "0.847%",
+      "top": "28.205%",
+      "width": "97.458%",
+      "height": "66.667%"
+    },
+    "frames": 7,
+    "seconds": 10.5,
+    "rest": 5.88
+  },
+  "bilingual-site-sync": {
+    "patch": {
+      "x": 614,
+      "y": 593,
+      "width": 191,
+      "height": 157
+    },
+    "area": {
+      "x": 723.5,
+      "y": 682.5,
+      "width": 40,
+      "height": 23
+    },
+    "window": {
+      "width": 576,
+      "height": 520
+    },
+    "steps": {
+      "width": 272,
+      "height": 680
+    },
+    "onScreen": {
+      "left": "64.063%",
+      "top": "58.333%",
+      "width": "26.563%",
+      "height": "17.708%"
+    },
+    "onWindow": {
+      "left": "41.667%",
+      "top": "67.692%",
+      "width": "47.222%",
+      "height": "26.154%"
+    },
+    "frames": 5,
+    "seconds": 9,
+    "rest": 2.7
+  }
+}

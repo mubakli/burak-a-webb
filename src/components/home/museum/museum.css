@@ -1,0 +1,126 @@
+/* Colours are sampled from the photo: escalator green, monitor plastic. */
+.museum {
+  --room: #0F2F2A;
+  display: grid;
+  grid-template-columns: minmax(400px, 38fr) 62fr;
+  min-height: min(calc(100svh - var(--header-height)), 940px);
+  background: var(--room);
+  color: #fff;
+}
+.museum-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px clamp(24px, 3.5vw, 64px) 40px max(32px, calc((100vw - 1160px) / 2));
+}
+.museum h1 {
+  margin: 0;
+  font-size: clamp(40px, 4.4vw, 64px);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.museum-intro { margin: 18px 0 0; max-width: 34ch; font-size: 19px; line-height: 1.5; text-wrap: balance; }
+.museum-hint { margin: 36px 0 14px; text-wrap: balance; color: #C5D8D2; font-size: 16px; }
+.museum-list { margin: 0 -14px; padding: 0; list-style: none; border-top: 1px solid rgb(255 255 255 / 0.25); }
+.museum-list a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 62px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+  font-size: 19px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.museum-list a { transition: background-color 160ms ease, color 160ms ease; }
+.museum-label { flex: 1; }
+.museum-list svg { flex: none; transition: transform 200ms var(--ease-out); }
+.museum-list a[data-lit="true"] { background: #fff; color: #14231F; }
+.museum-list a[data-lit="true"] .museum-list a[data-lit="true"] svg { transform: translateX(4px); }
+.museum-cv {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  margin-top: 32px;
+  padding-inline: 20px;
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: #14231F;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 160ms ease;
+}
+.museum-cv:hover { background: #D3E5E0; }
+.museum :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.museum-room { position: relative; overflow: hidden; background: #0A1513; }
+/* Lets the photo grow out of the green panel instead of butting against it. */
+.museum-room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--room), transparent 7%),
+    linear-gradient(to top, rgb(15 47 42 / 0.6), transparent 26%);
+}
+.museum-room > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 620ms cubic-bezier(0.55, 0, 0.2, 1);
+}
+/* While moving in or out the photo may cover the whole section. */
+.museum { position: relative; overflow: hidden; }
+.museum[data-near="true"] .museum-room { z-index: 2; overflow: visible; }
+.museum-room::after, .museum-copy { transition: opacity 260ms ease; }
+.museum[data-near="true"] .museum-room::after { opacity: 0; }
+.museum[data-near="true"] .museum-copy { opacity: 0; }
+.museum-room a { cursor: pointer; }
+/* Clicked, never tabbed to: the list beside the photo holds the keyboard focus. */
+.museum-room a:focus { outline: none; }
+/* The picture is light added to the real glass, so fading it turns the screen down. */
+.screen-light { pointer-events: none; opacity: 0.88; transition: opacity 220ms ease; }
+.museum-room [data-focus="true"] .screen-light { opacity: 0.4; }
+.museum-room [data-lit="true"] .screen-light { opacity: 1; }
+.museum-room [data-away="true"] .screen-moves { animation-play-state: paused; }
+.museum-front { pointer-events: none; }
+
+.work-history { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.work-history li {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 8px 32px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.work-history h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; }
+.work-history p { margin: 4px 0 0; color: var(--ink-2); }
+.work-history li > div > .work-copy { margin: 0; max-width: 62ch; color: var(--ink); font-size: 18px; }
+
+@media (max-width: 900px) {
+  .museum { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .museum-room { order: -1; aspect-ratio: 875 / 700; }
+  .museum-room::after { background: linear-gradient(to top, var(--room), transparent 16%); }
+  .museum-copy { padding: 28px 20px 32px; }
+  .museum-intro { margin-top: 12px; font-size: 18px; }
+  .museum-hint { margin-top: 24px; }
+  .work-history li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The way to the experience page: a window of the same computers. */
+.experience-door { display: block; margin-top: 40px; border: 4px solid var(--ink); background: var(--screen); box-shadow: 4px 4px 0 var(--ink); }
+.experience-door-body { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; padding: clamp(24px, 3vw, 40px); }
+.experience-door strong { display: block; font-family: var(--font-pixel); font-size: clamp(36px, 4.4vw, 56px); font-weight: 400; line-height: 0.92; text-wrap: balance; }
+.experience-door strong + span { display: block; margin-top: 12px; font-size: 18px; line-height: 1.45; }
+.experience-door-button { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 6px 28px; border: 4px solid var(--ink); background: var(--ink); color: var(--screen); font-family: var(--font-pixel); font-size: 30px; line-height: 1; }
+.experience-door-button svg { transition: transform 180ms var(--ease-out); }
+.experience-door:hover .experience-door-button { background: var(--screen); color: var(--ink); }
+.experience-door:hover svg { transform: translateX(5px); }
+@media (max-width: 760px) { .experience-door-body { flex-direction: column; align-items: stretch; } }
+@media (prefers-reduced-motion: reduce) { .experience-door-button svg { transition: none; } }

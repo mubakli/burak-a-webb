@@ -1,0 +1,152 @@
+{
+  "virtual-trade": {
+    "window": {
+      "width": 928,
+      "height": 624
+    },
+    "steps": {
+      "width": 184,
+      "height": 1184
+    },
+    "onScreen": {
+      "left": "47.656%",
+      "top": "31.250%",
+      "width": "17.969%",
+      "height": "38.542%"
+    },
+    "onWindow": {
+      "left": "47.414%",
+      "top": "20.513%",
+      "width": "19.828%",
+      "height": "47.436%"
+    },
+    "frames": 4,
+    "seconds": 8.82,
+    "rest": 5.04
+  },
+  "splitable": {
+    "window": {
+      "width": 928,
+      "height": 624
+    },
+    "steps": {
+      "width": 384,
+      "height": 2080
+    },
+    "onScreen": {
+      "left": "53.906%",
+      "top": "30.208%",
+      "width": "37.500%",
+      "height": "54.167%"
+    },
+    "onWindow": {
+      "left": "54.310%",
+      "top": "19.231%",
+      "width": "41.379%",
+      "height": "66.667%"
+    },
+    "frames": 5,
+    "seconds": 9.66,
+    "rest": 4.62
+  },
+  "hotel-survey": {
+    "window": {
+      "width": 928,
+      "height": 624
+    },
+    "steps": {
+      "width": 776,
+      "height": 352
+    },
+    "onScreen": {
+      "left": "11.719%",
+      "top": "30.208%",
+      "width": "75.781%",
+      "height": "11.458%"
+    },
+    "onWindow": {
+      "left": "7.759%",
+      "top": "19.231%",
+      "width": "83.621%",
+      "height": "14.103%"
+    },
+    "frames": 4,
+    "seconds": 9.6,
+    "rest": 4.8
+  },
+  "medeniyetekno": {
+    "window": {
+      "width": 928,
+      "height": 624
+    },
+    "steps": {
+      "width": 352,
+      "height": 208
+    },
+    "onScreen": {
+      "left": "51.563%",
+      "top": "70.833%",
+      "width": "34.375%",
+      "height": "13.542%"
+    },
+    "onWindow": {
+      "left": "51.724%",
+      "top": "69.231%",
+      "width": "37.931%",
+      "height": "16.667%"
+    },
+    "frames": 2,
+    "seconds": 7.48,
+    "rest": 5.5
+  },
+  "scheduling-platform": {
+    "window": {
+      "width": 928,
+      "height": 624
+    },
+    "steps": {
+      "width": 352,
+      "height": 480
+    },
+    "onScreen": {
+      "left": "47.656%",
+      "top": "63.542%",
+      "width": "34.375%",
+      "height": "20.833%"
+    },
+    "onWindow": {
+      "left": "47.414%",
+      "top": "60.256%",
+      "width": "37.931%",
+      "height": "25.641%"
+    },
+    "frames": 3,
+    "seconds": 9.12,
+    "rest": 5.32
+  },
+  "phishing-email-detection": {
+    "window": {
+      "width": 928,
+      "height": 624
+    },
+    "steps": {
+      "width": 496,
+      "height": 1248
+    },
+    "onScreen": {
+      "left": "11.719%",
+      "top": "47.917%",
+      "width": "48.438%",
+      "height": "40.625%"
+    },
+    "onWindow": {
+      "left": "7.759%",
+      "top": "41.026%",
+      "width": "53.448%",
+      "height": "50.000%"
+    },
+    "frames": 4,
+    "seconds": 9.88,
+    "rest": 5.2
+  }
+}
