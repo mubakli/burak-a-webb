@@ -29,7 +29,7 @@ export async function sendLearningReadyNotification(input: {
       notificationSentAt: { $exists: false },
     },
     { $set: { notificationSentAt } },
-    { new: true },
+    { returnDocument: "after" },
   ).lean();
   if (!claimed) return { sent: false, reason: "already_sent" as const };
 

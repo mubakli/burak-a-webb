@@ -1,38 +1,27 @@
 import connectDB from "../../../../lib/db";
+import { getTradeUserId } from "../../../../lib/tradeSession";
 import User from "../../../../models/User";
 
-export async function GET(req) {
+export async function GET() {
   try {
     await connectDB();
 
-    const { searchParams } = new URL(req.url);
-    const userId = searchParams.get("userId");
-
+    const userId = await getTradeUserId();
     if (!userId) {
-      return new Response(JSON.stringify({ message: "User ID is required." }), {
-        status: 400,
-      });
+      return Response.json({ message: "Please sign in." }, { status: 401 });
     }
 
     const user = await User.findById(userId);
-
     if (!user) {
-      return new Response(JSON.stringify({ message: "User not found." }), {
-        status: 404,
-      });
+      return Response.json({ message: "User not found." }, { status: 404 });
     }
 
-    return new Response(
-      JSON.stringify({ balance: user.balance, portfolio: user.portfolio }),
-      { status: 200 }
+    return Response.json(
+      { balance: user.balance, portfolio: user.portfolio },
+      { headers: { "Cache-Control": "private, no-store" } },
     );
   } catch (error) {
-    return new Response(
-      JSON.stringify({
-        message: " Internal server error/",
-        error: error.message,
-      }),
-      { status: 500 }
-    );
+    console.error(error);
+    return Response.json({ message: "Internal server error" }, { status: 500 });
   }
 }

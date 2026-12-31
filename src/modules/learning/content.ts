@@ -361,7 +361,7 @@ export async function ensureSharedArticle(
           status: "published",
         },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     );
     return toLearningArticle(
       recoverableVersion as unknown as ArticleVersionRecord & {
@@ -408,7 +408,7 @@ export async function ensureSharedArticle(
         },
       },
     },
-    { upsert: true, new: true, setDefaultsOnInsert: true },
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
   ).lean();
 
   await LearningSharedArticleModel.findOneAndUpdate(
@@ -428,7 +428,7 @@ export async function ensureSharedArticle(
         status: "published",
       },
     },
-    { upsert: true, new: true, setDefaultsOnInsert: true },
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
   );
 
   return toLearningArticle(
@@ -505,7 +505,7 @@ export async function upgradeSharedArticleWithDeepSeek(
         refreshClaimId,
       },
     },
-    { new: true },
+    { returnDocument: "after" },
   ).lean();
   if (!claimed) return current;
 
@@ -744,7 +744,7 @@ export async function upgradeSharedArticleWithDeepSeek(
           },
         },
       },
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: "after" },
     ).lean();
     if (
       version.status !== "published" ||

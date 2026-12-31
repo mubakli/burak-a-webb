@@ -376,7 +376,7 @@ export async function getTodayLearningSession(
           fieldworkDoneWhen: assignedTopic.seed.doneWhen,
         },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     ).lean();
     const record = created as unknown as LearningSessionRecord & {
       _id: mongoose.Types.ObjectId;
@@ -499,7 +499,7 @@ async function applyTopicEvidenceReceipt(input: {
         },
       },
     ],
-    { upsert: true },
+    { upsert: true, updatePipeline: true },
   );
 }
 
@@ -738,7 +738,7 @@ export async function saveLearningSessionProgress(input: {
       },
       $inc: { revision: 1 },
     },
-    { new: true },
+    { returnDocument: "after" },
   ).lean();
   if (!updated) throw new LearningConflictError("Learning session update was stale.");
 
@@ -828,7 +828,7 @@ export async function saveFieldwork(input: {
       },
       $inc: { fieldworkRevision: 1 },
     },
-    { new: true },
+    { returnDocument: "after" },
   );
   if (!result) throw new LearningConflictError("Fieldwork update was stale.");
 
@@ -867,7 +867,7 @@ export async function promoteAssignedSessionArticle(
       },
       $inc: { revision: 1 },
     },
-    { new: true },
+    { returnDocument: "after" },
   ).lean();
   return result
     ? toSession(
