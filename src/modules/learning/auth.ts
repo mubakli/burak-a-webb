@@ -135,7 +135,7 @@ export async function consumeLearningLoginAttempt(request: Request) {
         $inc: { attempts: 1 },
         $setOnInsert: { bucketKey, expiresAt },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     ).lean();
   } catch {
     return { allowed: false, retryAfter: 60, unavailable: true };

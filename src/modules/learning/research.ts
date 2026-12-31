@@ -136,7 +136,7 @@ async function persistSnapshot(input: Omit<SourceSnapshotRecord, "fetchedAt">) {
   const snapshot = await LearningSourceSnapshotModel.findOneAndUpdate(
     { snapshotKey: input.snapshotKey },
     { $setOnInsert: { ...input, fetchedAt: new Date() } },
-    { upsert: true, new: true, setDefaultsOnInsert: true },
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
   ).lean();
 
   await LearningSourceModel.updateOne(
@@ -437,7 +437,7 @@ export async function claimDailyLearningOrchestration(localDate: string) {
         $set: runDocument,
         $unset: { completedAt: 1, safeError: 1 },
       },
-      { new: true },
+      { returnDocument: "after" },
     ).lean();
     if (!claimed) throw error;
     return { state: "claimed" as const, runKey, claimId };
@@ -514,7 +514,7 @@ export async function researchTopic(topic: TopicDefinition) {
         $set: runDocument,
         $unset: { completedAt: 1, safeError: 1 },
       },
-      { new: true },
+      { returnDocument: "after" },
     ).lean();
     if (!claimed) throw error;
   }
