@@ -1,5 +1,6 @@
 import connectDB from "../../../../lib/db";
 import bcrypt from "bcryptjs";
+import { createTradeSession } from "../../../../lib/tradeSession";
 import User from "../../../../models/User";
 
 export async function POST(req) {
@@ -8,11 +9,18 @@ export async function POST(req) {
     // // Extract email and password from the request body
     const { username, email, password } = await req.json();
 
+    // Anything but text could be read as a database query operator.
+    if ([username, email, password].some((value) => value && typeof value !== "string")) {
+      return new Response(JSON.stringify({ message: "Invalid request." }), {
+        status: 400,
+      });
+    }
+
     if (username) {
       if (!email || !password) {
         return new Response(
           JSON.stringify({
-            message: `${username}, ,${email} , ${password} Email, password and username are required.`,
+            message: "Email, password and username are required.",
           }),
           { status: 400 }
         );
@@ -44,6 +52,7 @@ export async function POST(req) {
       });
 
       await newUser.save();
+      await createTradeSession(newUser._id);
 
       // Return success response
       return new Response(
@@ -83,6 +92,7 @@ export async function POST(req) {
           { status: 400 }
         );
       }
+      await createTradeSession(user._id);
       return new Response(
         JSON.stringify({
           message: "you have signed in successfully!",

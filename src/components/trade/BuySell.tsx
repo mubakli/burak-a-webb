@@ -6,6 +6,12 @@ interface BuySellProps {
   price: number;
 }
 
+/** The server no longer knows this browser: back to the sign-in screen. */
+function returnToSignIn() {
+  sessionStorage.removeItem("userId");
+  window.location.reload();
+}
+
 export default function BuySell({ crypto, price }: BuySellProps) {
   const [amountUSD, setAmountUSD] = useState<number | "">("");
   const [amountCrypto, setAmountCrypto] = useState<number | "">("");
@@ -18,13 +24,15 @@ export default function BuySell({ crypto, price }: BuySellProps) {
   >([]);
 
   const fetchUserData = useCallback(
-    async (id: string) => {
+    async () => {
       try {
-        const response = await fetch(`/api/portfolio/fetch?userId=${id}`);
+        const response = await fetch("/api/portfolio/fetch");
         const data = await response.json();
         if (response.ok) {
           setBalance(data.balance);
           setPortfolio(data.portfolio);
+        } else if (response.status === 401) {
+          returnToSignIn();
         } else {
           console.error(data.message);
         }
@@ -40,7 +48,7 @@ export default function BuySell({ crypto, price }: BuySellProps) {
       const storedUserId = sessionStorage.getItem("userId");
       if (storedUserId) {
         setUserId(storedUserId);
-        fetchUserData(storedUserId);
+        fetchUserData();
       }
     }, 0);
 
@@ -135,7 +143,6 @@ export default function BuySell({ crypto, price }: BuySellProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userId,
           portfolio: updatedPortfolio,
           balance: updatedBalance,
         }),
@@ -146,6 +153,9 @@ export default function BuySell({ crypto, price }: BuySellProps) {
         setBalance(updatedBalance);
         setPortfolio(updatedPortfolio);
         alert(data.message);
+      } else if (response.status === 401) {
+        alert("Your session has ended. Please sign in again.");
+        returnToSignIn();
       } else {
         console.error(data.message);
       }
